@@ -2,6 +2,7 @@ package com.llamacorp.equate.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Intent
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.SpannableString
@@ -20,6 +21,8 @@ import androidx.core.graphics.ColorUtils
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -33,17 +36,17 @@ import com.llamacorp.equate.core.Keypad
 import com.llamacorp.equate.core.Problem
 import com.llamacorp.equate.core.Selection
 import com.llamacorp.equate.core.Side
+import com.llamacorp.equate.core.SmartConverter
 import com.llamacorp.equate.data.Sync
 import com.llamacorp.equate.databinding.ActivityMainBinding
 import kotlinx.coroutines.launch
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val vm by viewModels<ConverterViewModel>()
     private var last: Screen? = null
-    private val dateFormat = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
+    private var sharedText: String? = null
+    private val dateFormat by lazy { rateDateFormat() }
     private val quick by lazy { binding.units.root.buttons().map { it as Button } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,7 +61,48 @@ class MainActivity : AppCompatActivity() {
                 vm.state.collect(::draw)
             }
         }
+        sharedText = if (savedInstanceState != null) savedInstanceState.getString(SHARED) else sharedInput(intent)
+        supportFragmentManager.registerFragmentLifecycleCallbacks(object : FragmentManager.FragmentLifecycleCallbacks() {
+            override fun onFragmentDetached(fm: FragmentManager, f: Fragment) {
+                // Posting from the OK click can race the AlertDialog dismissal transaction.
+                if (f is DialogFragment && sharedText != null) binding.root.post { showSharedText() }
+            }
+        }, false)
         if (!vm.store.welcomed) open(WelcomeDialog())
+    }
+
+    private fun sharedInput(source: Intent): String? {
+        if (source.type != "text/plain") return null
+        val key = when (source.action) {
+            Intent.ACTION_SEND -> Intent.EXTRA_TEXT
+            Intent.ACTION_PROCESS_TEXT -> Intent.EXTRA_PROCESS_TEXT
+            else -> return null
+        }
+        return runCatching { source.getCharSequenceExtra(key)?.let(SmartDialog::limit) }.getOrNull()
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        sharedText = sharedInput(intent)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString(SHARED, sharedText)
+        super.onSaveInstanceState(outState)
+    }
+
+    override fun onResumeFragments() {
+        super.onResumeFragments()
+        showSharedText()
+    }
+
+    private fun showSharedText() {
+        val text = sharedText ?: return
+        val manager = supportFragmentManager
+        if (!vm.store.welcomed || manager.isStateSaved || isFinishing || isDestroyed) return
+        if (manager.findFragmentByTag(DIALOG) != null) return
+        sharedText = null
+        open(SmartDialog.forText(text))
     }
 
     override fun onStop() {
@@ -87,6 +131,17 @@ class MainActivity : AppCompatActivity() {
             header.categories.addView(tab, LinearLayout.LayoutParams(dp(84), LinearLayout.LayoutParams.MATCH_PARENT))
         }
         header.allCategories.setOnClickListener { open(CategoryDialog()) }
+        header.smartConvert.pressMotion()
+        header.smartConvert.tooltipText = getString(R.string.smart_title)
+        header.smartConvert.setOnClickListener { it.tick(); open(SmartDialog.forText()) }
+        readout.inputValue.tooltipText = getString(R.string.smart_compare)
+        readout.inputValue.setOnClickListener {
+            val screen = vm.state.value
+            val input = screen.draft.input
+            val text = if (input.length <= SmartConverter.MAX_QUERY) input
+                else screen.preview.source?.let(DecimalMath::exact).orEmpty()
+            open(SmartDialog.forText(text))
+        }
         header.history.setOnClickListener { open(HistoryDialog()) }
         header.settings.setOnClickListener { open(SettingsDialog()) }
         readout.fromAction.setOnClickListener { open(PickerDialog.forMode(PickerMode.SOURCE)) }
@@ -292,5 +347,8 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    companion object { private const val DIALOG = "equate.dialog" }
+    companion object {
+        private const val DIALOG = "equate.dialog"
+        private const val SHARED = "pending-smart-text"
+    }
 }

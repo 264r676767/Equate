@@ -1,0 +1,21 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginTop="8dp" android:paddingStart="16dp" android:paddingEnd="4dp"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:baselineAligned="false" android:minHeight="58dp">
+    <LinearLayout android:id="@+id/smart_apply" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingTop="9dp" android:paddingBottom="9dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/smart_reason" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:includeFontPadding="false" android:textSize="12sp"
+            android:textColor="?attr/colorOnSurfaceVariant" android:fontFamily="sans-serif-medium" />
+        <android.widget.TextView android:id="@+id/smart_value" android:layout_width="match_parent"
+            android:layout_height="30dp" android:gravity="center_vertical" android:maxLines="1"
+            android:fontFamily="sans-serif-medium" android:letterSpacing="-0.02"
+            android:includeFontPadding="false" android:textColor="?attr/colorOnSurface"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9sp"
+            android:autoSizeMaxTextSize="23sp" android:autoSizeStepGranularity="1sp" />
+    </LinearLayout>
+    <ImageButton android:id="@+id/smart_copy" style="@style/ToolbarAction"
+        android:src="@drawable/ic_copy" android:contentDescription="@string/copy" android:padding="14dp" />
+</LinearLayout>

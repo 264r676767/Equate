@@ -38,12 +38,13 @@ class AdaptiveLayout(private val binding: ActivityMainBinding) {
             insets
         }
         val header = binding.header
-        header.root.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-            fitHeader(header.root.width.inDp())
+        header.root.addOnLayoutChangeListener { _, left, _, right, _, oldLeft, _, oldRight, _ ->
+            // A new inset ripple may request another layout even when the width is unchanged.
+            if (right - left != oldRight - oldLeft) fitHeader((right - left).inDp())
         }
-        header.categoryScroll.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
-            val room = view.width
-            if (room > 0) fitTabs(room)
+        header.categoryScroll.addOnLayoutChangeListener { _, left, _, right, _, oldLeft, _, oldRight, _ ->
+            val room = right - left
+            if (room > 0 && room != oldRight - oldLeft) fitTabs(room)
         }
         binding.content.addOnLayoutChangeListener { v, left, top, right, bottom, l, t, r, b ->
             if (right - left != r - l || bottom - top != b - t) fitContent(v.width, v.height)
@@ -59,12 +60,22 @@ class AdaptiveLayout(private val binding: ActivityMainBinding) {
         val offset = px(gutter)
         if (root.paddingLeft != offset) root.updatePadding(left = offset, right = offset - px(8))
         name.setTextSize(TypedValue.COMPLEX_UNIT_DIP, if (small) 23f else 26f)
+        val smartWidth = if (landscape) 48 else if (width < 350) 90 else 104
+        if (smartConvert.layoutParams.width != px(smartWidth)) smartConvert.updateLayoutParams {
+            this.width = px(smartWidth)
+        }
+        val inset = when { landscape -> 4; small -> 3; else -> 6 }
+        smartConvert.tile(root.tone(M.attr.colorPrimaryContainer),
+            root.tone(M.attr.colorOnPrimaryContainer), 28, inset)
+        val side = when { landscape -> 14; width < 350 -> 10; else -> 15 }
+        smartConvert.setPadding(px(side), 0, px(side), 0)
+        smartConvert.setAutoSizeTextTypeUniformWithConfiguration(8, 14, 1, TypedValue.COMPLEX_UNIT_DIP)
         if (landscape) {
             val showName = width >= 720
-            val logoWidth = px(if (showName) 132 else 42)
+            val logoWidth = px(when { showName -> 132; width < 510 -> 0; else -> 42 })
             name.text = if (showName) ctx.getString(R.string.app_name) else ""
             if (name.layoutParams.width != logoWidth) name.updateLayoutParams { this.width = logoWidth }
-            val room = px(width) - root.paddingLeft - root.paddingRight - logoWidth - 2 * px(48)
+            val room = px(width) - root.paddingLeft - root.paddingRight - logoWidth - 3 * px(48)
             if (room > 0 && categoryBar.layoutParams.width != room) {
                 categoryBar.updateLayoutParams { this.width = room }
             }

@@ -46,13 +46,13 @@ SCENES = {
 }
 
 
-def index():
+def index(root=ROOT, scenes=lambda device: SCENES):
     data = {}
-    for folder in sorted((ROOT / "evidence").iterdir()):
+    for folder in sorted((root / "evidence").iterdir()):
         if not folder.is_dir():
             continue
         device = {}
-        for scene, expected in SCENES.items():
+        for scene, expected in scenes(folder.name).items():
             base = folder / scene
             nodes = [n.attrib for n in ET.parse(base.with_suffix(".xml")).iter("node")]
             with base.with_suffix(".png").open("rb") as capture:
@@ -75,7 +75,7 @@ def index():
         print(folder.name, len(device), "screens,", sum(len(s["nodes"]) for s in device.values()),
               "native nodes verified")
     assert {"api26", "api36", "r8-api26"}.issubset(data)
-    (ROOT / "evidence.js").write_text("const evidence = " + json.dumps(
+    (root / "evidence.js").write_text("const evidence = " + json.dumps(
         data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
 

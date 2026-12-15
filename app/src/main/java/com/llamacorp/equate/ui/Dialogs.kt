@@ -25,8 +25,6 @@ import com.llamacorp.equate.data.Sync
 import com.llamacorp.equate.databinding.DialogSettingsBinding
 import com.llamacorp.equate.databinding.ItemHistoryBinding
 import kotlinx.coroutines.launch
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 private fun DialogFragment.alert() = MaterialAlertDialogBuilder(requireContext(), R.style.EquateDialog)
 
@@ -163,7 +161,7 @@ class RatesDialog : DialogFragment() {
                 vm.state.collect { screen ->
                     val book = screen.rates.book
                     val pair = screen.draft.selection
-                    val quoteDate = book?.latest?.date?.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH))
+                    val quoteDate = book?.latest?.date?.format(requireContext().rateDateFormat())
                     val info = buildList {
                         if (quoteDate != null) add(getString(R.string.date_summary, quoteDate))
                         add(getString(when (screen.rates.sync) {

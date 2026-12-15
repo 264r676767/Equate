@@ -1,0 +1,69 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:paddingTop="12dp" android:paddingBottom="12dp"
+    android:orientation="vertical" android:layoutDirection="ltr"
+    android:focusable="true" android:focusableInTouchMode="true">
+    <LinearLayout android:id="@+id/smart_editor"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout android:id="@+id/smart_heading" android:layout_width="match_parent"
+            android:layout_height="48dp" android:paddingStart="21dp" android:paddingEnd="8dp"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                android:src="@drawable/ic_smart" app:tint="?attr/colorPrimary" android:importantForAccessibility="no" />
+            <TextView style="@style/SheetTitle" android:layout_marginStart="10dp"
+                android:text="@string/smart_title" android:maxLines="1"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="14sp"
+                android:autoSizeMaxTextSize="22sp" android:autoSizeStepGranularity="1sp" />
+            <ImageButton android:id="@+id/smart_close" style="@style/ToolbarAction"
+                android:src="@drawable/ic_close" android:contentDescription="@string/close" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/smart_field"
+            android:layout_width="match_parent" android:layout_height="54dp"
+            android:layout_marginTop="12dp" android:layout_marginHorizontal="16dp"
+            android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+            <androidx.appcompat.widget.AppCompatEditText android:id="@+id/smart_query"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+                android:background="@null" android:paddingStart="15dp" android:paddingEnd="0dp"
+                android:hint="@string/smart_hint" android:inputType="textNoSuggestions|text"
+                android:imeOptions="actionDone|flagNoFullscreen|flagNoExtractUi|flagNoPersonalizedLearning"
+                android:importantForAutofill="no" android:singleLine="true" android:textSize="17sp"
+                android:maxLength="512" android:gravity="start|center_vertical" android:textDirection="ltr"
+                android:textColor="?attr/colorOnSurface" android:textColorHint="?attr/colorOnSurfaceVariant" />
+            <ImageButton style="@style/ToolbarAction" android:id="@+id/smart_clear"
+                android:src="@drawable/ic_close" android:visibility="gone" android:padding="14dp"
+                android:contentDescription="@string/smart_clear" app:tint="?attr/colorOnSurfaceVariant" />
+            <ImageButton style="@style/ToolbarAction" android:id="@+id/smart_paste"
+                android:src="@drawable/ic_paste" android:contentDescription="@string/smart_paste"
+                app:tint="?attr/colorPrimary" />
+        </LinearLayout>
+    </LinearLayout>
+    <ScrollView android:id="@+id/smart_scroll" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:scrollbarStyle="outsideOverlay" android:overScrollMode="ifContentScrolls">
+        <LinearLayout android:id="@+id/smart_body" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp" android:orientation="vertical">
+            <LinearLayout android:id="@+id/smart_notes"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView android:id="@+id/smart_message"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:paddingHorizontal="5dp" android:paddingTop="15dp" android:paddingBottom="5dp"
+                    android:lineSpacingExtra="2dp" android:textSize="15sp" android:fontFamily="sans-serif-medium"
+                    android:accessibilityLiveRegion="polite" android:textColor="?attr/colorOnSurface" />
+                <TextView android:id="@+id/smart_detail"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:paddingHorizontal="5dp" android:paddingBottom="5dp" android:lineSpacingExtra="2dp"
+                    android:textSize="13sp" android:textColor="?attr/colorOnSurfaceVariant" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/smart_options"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+            <TextView android:id="@+id/smart_footnote"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingHorizontal="5dp" android:paddingVertical="12dp"
+                android:textColor="?attr/colorOnSurfaceVariant" android:textSize="13sp"
+                android:lineSpacingExtra="2dp" android:text="@string/smart_private" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

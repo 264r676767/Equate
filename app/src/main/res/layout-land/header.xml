@@ -21,6 +21,9 @@
         <ImageButton style="@style/ToolbarAction" android:id="@+id/all_categories"
             android:src="@drawable/ic_chevron" android:contentDescription="@string/categories" />
     </LinearLayout>
+    <android.widget.Button android:id="@+id/smart_convert" style="@style/SmartButton"
+        android:layout_width="48dp" android:layout_height="48dp"
+        android:paddingHorizontal="14dp" />
     <ImageButton style="@style/ToolbarAction" android:id="@+id/history"
             android:src="@drawable/ic_history" android:contentDescription="@string/history" />
         <ImageButton style="@style/ToolbarAction" android:id="@+id/settings"

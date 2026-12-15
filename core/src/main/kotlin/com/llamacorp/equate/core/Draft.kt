@@ -32,7 +32,14 @@ data class Draft(
         Keypad.EQUALS -> copy(expression = DecimalMath.exact(Keypad.finish(input)), solved = true)
         Keypad.BACK -> copy(expression = expression.dropLast(1).ifEmpty { "0" }, solved = false)
         else -> {
-            val start = if (expression.isEmpty() && key in listOf("+", "×", "÷", "%")) input else expression
+            val start = when {
+                // A smart result can retain the original expression for history. A continuation
+                // operates on the displayed total, even when the new operator has higher precedence.
+                solved && key in listOf("+", "−", "-", "×", "*", "÷", "/", "%") ->
+                    DecimalMath.exact(Keypad.finish(input))
+                expression.isEmpty() && key in listOf("+", "×", "÷", "%") -> input
+                else -> expression
+            }
             copy(expression = Keypad.type(start, key, solved), solved = false)
         }
     }

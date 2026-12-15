@@ -20,7 +20,13 @@ import com.google.android.material.color.MaterialColors
 import com.llamacorp.equate.EquateApp
 import com.llamacorp.equate.R
 import com.llamacorp.equate.core.Problem
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import kotlin.math.roundToInt
+
+fun Context.rateDateFormat(): DateTimeFormatter =
+    if (resources.configuration.locales[0].language == "zh") DateTimeFormatter.ISO_LOCAL_DATE
+    else DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
 
 fun Context.dp(n: Int): Int = (n * resources.displayMetrics.density).roundToInt()
 fun View.dp(n: Int): Int = context.dp(n)

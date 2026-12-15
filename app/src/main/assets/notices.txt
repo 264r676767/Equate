@@ -1,4 +1,4 @@
-Equate 3.0.0
+Equate 3.1.0
 
 Source: ECB statistics. The supplied ECB reference data is dated 11 December 2026. Equate calculates cross-rates for information only. See the in-app date for the active snapshot.
 https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html

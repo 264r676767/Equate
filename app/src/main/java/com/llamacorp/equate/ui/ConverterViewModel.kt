@@ -15,6 +15,7 @@ import com.llamacorp.equate.core.Preview
 import com.llamacorp.equate.core.Problem
 import com.llamacorp.equate.core.Selection
 import com.llamacorp.equate.core.Side
+import com.llamacorp.equate.core.SmartOffer
 import com.llamacorp.equate.data.DraftCodec
 import com.llamacorp.equate.data.LocalStore
 import com.llamacorp.equate.data.RatesState
@@ -155,6 +156,14 @@ class ConverterViewModel(application: Application, private val saved: SavedState
                 it.draft.selection == draft.selection
         }).take(LocalStore.LIMIT)
         if (history != current.recent) saveHistory(history)
+    }
+
+    fun useSmart(offer: SmartOffer) {
+        val draft = offer.draft
+        if (!draft.selection.validFor(draft.category) || draft.preview(current.rates.book).result == null) return
+        commitPending()
+        render(draft)
+        remember(draft)
     }
 
     fun recall(entry: Record) {

@@ -2,7 +2,7 @@
     <string name="app_name">Equate</string>
     <string name="welcome">Welcome to Equate</string>
     <string name="intro">Tap a unit to convert to it. Hold a unit to set it as the source.</string>
-    <string name="welcome_note">Rates work offline. Tap the date for details.</string>
+    <string name="welcome_note">Tap Smart to convert a phrase like “5 ft 8 in to cm”. Rates also work offline.</string>
     <string name="ok" translatable="false">OK</string>
     <string name="from_label">FROM</string>
     <string name="to_label">TO</string>
@@ -57,7 +57,7 @@
     <string name="annual_entry">1 USD = %1$s %2$s</string>
     <string name="cpi_entry">CPI-U %1$s</string>
     <string name="no_quote">No rate</string>
-    <string name="help">Select a shortcut to change the target. Hold a shortcut to change the source. Tap MORE… to search in English or Chinese. Hold delete to clear.</string>
+    <string name="help">Select a shortcut to change the target. Hold a shortcut to change the source. Tap MORE… to search in English or Chinese. Hold delete to clear. Tap Smart for phrases, mixed units or pasted text. Tap the input value to compare more results.</string>
     <string name="divide_zero">Cannot divide by zero</string>
     <string name="below_zero">Below absolute zero</string>
     <string name="negative_fuel">Use a positive fuel value</string>
