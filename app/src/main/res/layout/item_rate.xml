@@ -1,0 +1,25 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="56dp">
+    <LinearLayout android:id="@+id/rate_pick" android:layout_width="match_parent"
+        android:layout_toStartOf="@+id/rate_pin" android:layout_centerVertical="true" android:layout_height="wrap_content" android:minHeight="54dp"
+        android:gravity="center_vertical" android:orientation="horizontal" android:focusable="true"
+        android:paddingVertical="6dp" android:paddingStart="9dp" android:paddingEnd="0dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:orientation="vertical">
+            <TextView android:id="@+id/rate_code" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:fontFamily="sans-serif-medium"
+                android:textSize="15sp" android:textColor="?attr/colorOnSurface"/>
+            <TextView android:id="@+id/rate_name" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textSize="12sp" android:maxLines="2"
+                android:ellipsize="end" android:textColor="?attr/colorOnSurfaceVariant"/>
+        </LinearLayout>
+        <TextView android:id="@+id/rate_number" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="34dp" android:gravity="end|center_vertical"
+            android:textSize="16sp" android:fontFamily="sans-serif-medium" android:maxLines="1"
+            android:textColor="?attr/colorOnSurface"/>
+    </LinearLayout>
+    <ImageButton android:id="@id/rate_pin" android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true" style="@style/ToolbarAction"
+        android:src="@drawable/ic_pin" android:contentDescription="@string/pin_currency"/>
+</RelativeLayout>

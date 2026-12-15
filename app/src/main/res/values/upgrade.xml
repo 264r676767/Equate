@@ -1,0 +1,61 @@
+<resources>
+    <string name="language">Language</string>
+    <string name="language_title">Language</string>
+    <string name="language_system">Follow system</string>
+    <string name="language_ip">Auto by IP</string>
+    <string name="language_ip_hint">Match the interface to your network’s country or region. You can always choose a language below.</string>
+    <string name="language_progress">Checking network region…</string>
+    <string name="language_unavailable">Region unavailable. Using the last match or system language.</string>
+    <string name="language_region">Network region · %1$s (%2$s)</string>
+    <string name="language_consent">Country.is will see your public IP to identify the country or region. Equate checks when opened daily or after a network change. The app stores the region and check time, never your IP. No GPS is needed. A VPN may change the result. Choose any other mode to stop.</string>
+    <string name="language_check">Check region again</string>
+    <string name="language_enable">Enable</string>
+    <string name="checked_at">Last successful check · %1$s</string>
+    <string name="smart_local">Local currency</string>
+    <string name="market_short">Market</string>
+    <string name="intraday">Intraday</string>
+    <string name="daily">Daily · ECB</string>
+    <string name="market_refresh">Refresh</string>
+    <string name="market_base">Base currency</string>
+    <string name="market_target">Target currency</string>
+    <string name="market_amount">Amount</string>
+    <string name="market_offline">Offline · no intraday quotes</string>
+    <string name="market_failed">Could not load quotes</string>
+    <string name="market_stale">Older quote</string>
+    <string name="market_reference">Reference quote</string>
+    <string name="market_closed">Market closed</string>
+    <string name="market_indicative">Indicative market prices</string>
+    <string name="market_bundled">Built-in reference rates</string>
+    <string name="market_connect">Connect to load the latest quotes.</string>
+    <string name="market_alternative">Daily ECB rates are available offline.</string>
+    <string name="market_date">Quoted %1$s</string>
+    <string name="market_delay">%1$d min delay</string>
+    <string name="market_info">Checks every 5 minutes while open. For reference only. An asterisk marks an older quote.</string>
+    <string name="daily_info">The main calculator uses ECB reference rates. The ECB updates them on working days. Equate checks daily when online.</string>
+    <string name="market_present">This page shows today’s currencies. Your historical year stays in the calculator.</string>
+    <string name="market_list">Per 1 %1$s · Tap a star to pin</string>
+    <string name="market_recent">Checked just now</string>
+    <string name="pin_currency">Pin %1$s</string>
+    <string name="unpin_currency">Unpin %1$s</string>
+    <string name="ecb_credit">European Central Bank · Reference rates</string>
+    <string name="market_credit" translatable="false">Rates by Exchangerate.dev</string>
+    <string name="market_older" translatable="false">%1$s *</string>
+    <string-array name="category_names">
+        <item>Currency</item>
+        <item>Area</item>
+        <item>Length</item>
+        <item>Weight</item>
+        <item>Temperature</item>
+        <item>Volume</item>
+        <item>Speed</item>
+        <item>Time</item>
+        <item>Fuel</item>
+        <item>Data</item>
+        <item>Pressure</item>
+        <item>Energy</item>
+        <item>Power</item>
+        <item>Angle</item>
+        <item>Frequency</item>
+        <item>Cooking</item>
+    </string-array>
+</resources>

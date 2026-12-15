@@ -1,0 +1,19 @@
+Active default network: none
+Success
+Performing Streamed Install
+Success
+    versionCode=30100 minSdk=26 targetSdk=36
+    versionName=3.1.0
+TAP android.widget.TextView (label) 'Area'
+upgrade-previous [('alertTitle', '历史记录'), ('time_label', 'Area'), ('record_input', '10 IN²'), ('record_result', '1.59422507907e-6 ACRE'), ('time_label', 'Area'), ('record_input', '10 IN²'), ('record_result', '0.0694444444444 FT²')]
+Performing Streamed Install
+Success
+    versionCode=32001 minSdk=26 targetSdk=36
+    versionName=3.2.0
+upgrade-home [('name', 'Equate'), ('smart_convert', '智能换算'), ('', '货币'), ('', 'Currency'), ('', '面积'), ('', 'Area'), ('', '长度')]
+upgrade-history [('alertTitle', '历史记录'), ('time_label', '面积'), ('record_input', '10 IN²'), ('record_result', '1.59422507907e-6 ACRE'), ('time_label', '面积'), ('record_input', '10 IN²'), ('record_result', '0.0694444444444 FT²')]
+PASS android.widget.TextView com.llamacorp.equate:id/source_unit 'IN²'
+PASS android.widget.TextView com.llamacorp.equate:id/input_value '10'
+PASS android.widget.TextView com.llamacorp.equate:id/target_unit 'ACRE'
+PASS android.widget.TextView com.llamacorp.equate:id/result_value '1.59422507907e-6'
+PASS: 3.1.0 → 3.2.0 restored system language, confirmation, area draft and saved history

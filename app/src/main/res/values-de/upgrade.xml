@@ -1,0 +1,59 @@
+<resources>
+    <string name="language">Sprache</string>
+    <string name="language_title">Sprache / Language</string>
+    <string name="language_system">Systemsprache</string>
+    <string name="language_ip">Automatisch per IP</string>
+    <string name="language_ip_hint">Die Sprache richtet sich nach dem Land oder der Region des Netzwerks. Unten ist auch eine manuelle Auswahl möglich.</string>
+    <string name="language_progress">Region wird ermittelt…</string>
+    <string name="language_unavailable">Region unbekannt. Die letzte Sprache oder die Systemsprache wird verwendet.</string>
+    <string name="language_region">Netzwerkregion · %1$s (%2$s)</string>
+    <string name="language_consent">Country.is sieht die öffentliche IP-Adresse, um Land oder Region zu bestimmen. Equate prüft dies täglich beim Öffnen und nach einem Netzwechsel. Gespeichert werden nur Region und Prüfzeit, keine IP. GPS ist nicht nötig. Ein VPN kann das Ergebnis ändern. Ein anderer Modus beendet die Erkennung.</string>
+    <string name="language_check">Erneut prüfen</string>
+    <string name="language_enable">Aktivieren</string>
+    <string name="checked_at">Zuletzt erfolgreich geprüft · %1$s</string>
+    <string name="smart_local">Landeswährung</string>
+    <string name="market_short">Kurse</string>
+    <string name="intraday">Intraday</string>
+    <string name="daily">Tag · EZB</string>
+    <string name="market_refresh">Aktualisieren</string>
+    <string name="market_base">Basiswährung</string>
+    <string name="market_target">Zielwährung</string>
+    <string name="market_amount">Betrag</string>
+    <string name="market_offline">Offline · keine Intraday-Kurse</string>
+    <string name="market_failed">Kurse nicht verfügbar</string>
+    <string name="market_stale">Älterer Kurs</string>
+    <string name="market_reference">Referenzkurs</string>
+    <string name="market_closed">Markt geschlossen</string>
+    <string name="market_indicative">Indikative Marktkurse</string>
+    <string name="market_bundled">Mitgelieferte Referenzkurse</string>
+    <string name="market_connect">Für aktuelle Kurse mit dem Internet verbinden.</string>
+    <string name="market_alternative">EZB-Tageskurse sind offline verfügbar.</string>
+    <string name="market_date">Kurs vom %1$s</string>
+    <string name="market_delay">%1$d Min. Verzögerung</string>
+    <string name="market_info">Prüfung alle 5 Min. bei geöffneter Ansicht. Nur zur Orientierung. Ein Sternchen kennzeichnet ältere Kurse.</string>
+    <string name="daily_info">Der Rechner nutzt die an Arbeitstagen veröffentlichten EZB-Kurse. Online wird täglich geprüft.</string>
+    <string name="market_present">Hier gelten heutige Währungen. Das Jahr im Rechner bleibt erhalten.</string>
+    <string name="market_list">Je 1 %1$s · Stern zum Anheften</string>
+    <string name="market_recent">Gerade geprüft</string>
+    <string name="pin_currency">%1$s anheften</string>
+    <string name="unpin_currency">%1$s lösen</string>
+    <string name="ecb_credit">Europäische Zentralbank · Referenzkurse</string>
+    <string-array name="category_names">
+        <item>Währung</item>
+        <item>Fläche</item>
+        <item>Länge</item>
+        <item>Gewicht</item>
+        <item>Temperatur</item>
+        <item>Volumen</item>
+        <item>Geschwindigkeit</item>
+        <item>Zeit</item>
+        <item>Verbrauch</item>
+        <item>Daten</item>
+        <item>Druck</item>
+        <item>Energie</item>
+        <item>Leistung</item>
+        <item>Winkel</item>
+        <item>Frequenz</item>
+        <item>Küche</item>
+    </string-array>
+</resources>

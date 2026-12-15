@@ -34,6 +34,7 @@ import com.llamacorp.equate.core.SmartIssue
 import com.llamacorp.equate.core.SmartOffer
 import com.llamacorp.equate.core.SmartResponse
 import com.llamacorp.equate.core.Suggestion
+import com.llamacorp.equate.core.AppLanguage
 import com.llamacorp.equate.databinding.DialogSmartBinding
 import com.llamacorp.equate.databinding.ItemSmartBinding
 import kotlinx.coroutines.Dispatchers
@@ -87,15 +88,18 @@ class SmartDialog : DialogFragment() {
         }
         b.replace(savedInstanceState?.getString(INPUT) ?: arguments?.getString(INPUT).orEmpty())
         b.resizeForKeyboard()
+        val language = AppLanguage.forLocale(resources.configuration.locales[0])
         work = lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                combine(query, vm.state) { text, screen -> text to screen }.collectLatest { (text, screen) ->
+                combine(query, vm.state, vm.language.state) { text, screen, locale ->
+                    Triple(text, screen, locale.localCurrency)
+                }.collectLatest { (text, screen, localCurrency) ->
                     if (text.isBlank()) {
                         b.showExamples(screen)
                     } else {
                         delay(75)
                         val answer = withContext(Dispatchers.Default) {
-                            SmartConverter.resolve(text, screen.draft, screen.rates.book, screen.recent.map { it.draft })
+                            SmartConverter.resolve(text, screen.draft, screen.rates.book, screen.recent.map { it.draft }, localCurrency, language)
                         }
                         if (answer.offers.isNotEmpty()) b.showResults(text, screen, answer)
                         else b.showIssue(text, answer)
@@ -217,11 +221,11 @@ class SmartDialog : DialogFragment() {
             item.smartReason.text = when (offer.reason) {
                 Suggestion.REQUESTED -> getString(R.string.smart_requested)
                 Suggestion.RECENT -> getString(R.string.smart_recent)
+                Suggestion.LOCAL -> getString(R.string.smart_local)
                 Suggestion.SCALE -> getString(R.string.smart_scale)
                 Suggestion.COMMON -> {
                     val measure = offer.draft.category.unit(offer.draft.selection.to)
-                    if (resources.configuration.locales[0].language == "zh") measure.aliases.substringBefore(' ')
-                    else measure.name
+                    requireContext().unitLabel(measure)
                 }
             }
             val unit = offer.draft.selection.toLabel()

@@ -1,4 +1,13 @@
-Equate 3.1.0
+Equate 3.2.0
+
+Rates by Exchangerate.dev
+https://exchangerate.dev
+Intraday indications use the delayed free service. The quote time, stated delay and last successful check appear separately. Not for settlement. Each request uses a fixed USD base and currency list. Amounts and history stay on this device.
+https://exchangerate.dev/terms
+
+Country.is
+https://country.is/
+Optional IP language matching uses the network connection’s public IP. Only the matched region, time and language choice are retained locally. No GPS or precise location is requested. Choose a language or Follow system to disable matching and forget the detected region.
 
 Source: ECB statistics. The supplied ECB reference data is dated 11 December 2026. Equate calculates cross-rates for information only. See the in-app date for the active snapshot.
 https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html

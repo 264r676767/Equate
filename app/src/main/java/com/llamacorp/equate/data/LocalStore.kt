@@ -52,6 +52,11 @@ class LocalStore(context: Context) {
         get() = prefs.getInt("night", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         set(value) = prefs.edit { putInt("night", value) }
 
+    var favorites: List<String>
+        get() = prefs.getString("currencies", "").orEmpty().split(',')
+            .filter(Category.CURRENCY::contains).distinct()
+        set(value) = prefs.edit { putString("currencies", value.distinct().joinToString(",")) }
+
     fun history(): List<Record> = runCatching {
         val rows = JSONArray(prefs.getString("recent", "[]"))
         (0 until minOf(rows.length(), LIMIT)).mapNotNull { i ->

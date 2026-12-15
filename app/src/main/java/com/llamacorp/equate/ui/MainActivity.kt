@@ -58,7 +58,12 @@ class MainActivity : AppCompatActivity() {
         AdaptiveLayout(binding).attach()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                vm.state.collect(::draw)
+                launch { vm.state.collect(::draw) }
+                launch {
+                    vm.connection.collect { network ->
+                        if (network != null) vm.language.networkAvailable(network)
+                    }
+                }
             }
         }
         sharedText = if (savedInstanceState != null) savedInstanceState.getString(SHARED) else sharedInput(intent)
@@ -105,6 +110,12 @@ class MainActivity : AppCompatActivity() {
         open(SmartDialog.forText(text))
     }
 
+    override fun onStart() {
+        super.onStart()
+        vm.language.onForeground()
+        vm.checkRates()
+    }
+
     override fun onStop() {
         vm.commitPending()
         super.onStop()
@@ -119,15 +130,28 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupControls() = with(binding) {
         Category.entries.forEach { category ->
-            val tab = TextView(this@MainActivity).apply {
-                text = category.title
+            val tab = LinearLayout(this@MainActivity).apply {
+                orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-                isSingleLine = true
-                isFocusable = true
-                setPadding(0, dp(4), 0, 0)
-                setOnClickListener { vm.category(category) }
             }
+            // Keep the exact original selector as a real, clickable TextView in every locale.
+            val local = categoryLabel(category)
+            val bilingual = category.ordinal < 4 && local != category.title
+            fun label(name: String, weight: Float) {
+                val view = TextView(this@MainActivity).apply {
+                    text = name
+                    gravity = Gravity.CENTER
+                    typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                    isSingleLine = true
+                    includeFontPadding = false
+                    isFocusable = true
+                    if (!bilingual) setPadding(0, dp(4), 0, 0)
+                    setOnClickListener { vm.category(category) }
+                }
+                tab.addView(view, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, weight))
+            }
+            label(local, 1f)
+            if (bilingual) label(category.title, 0.91f)
             header.categories.addView(tab, LinearLayout.LayoutParams(dp(84), LinearLayout.LayoutParams.MATCH_PARENT))
         }
         header.allCategories.setOnClickListener { open(CategoryDialog()) }
@@ -153,6 +177,12 @@ class MainActivity : AppCompatActivity() {
         }
         readout.resultValue.setOnClickListener { copyValue() }
         strip.copyResult.setOnClickListener { copyValue() }
+        strip.marketButton.apply {
+            tile(tone(M.attr.colorPrimaryContainer), tone(M.attr.colorOnPrimaryContainer), 16, 3)
+            setPadding(dp(12), 0, dp(12), 0)
+            pressMotion()
+            setOnClickListener { tick(); open(RatesDialog.intraday()) }
+        }
         strip.detailAction.setOnClickListener {
             if (vm.state.value.draft.category == Category.CURRENCY) open(RatesDialog())
             else open(HistoryDialog())
@@ -214,14 +244,19 @@ class MainActivity : AppCompatActivity() {
     private fun drawTabs(category: Category) = with(binding.header) {
         categories.children.forEachIndexed { i, tab ->
             val selected = i == category.ordinal
-            tab as TextView
+            tab as LinearLayout
             tab.isSelected = selected
             val color = tab.tone(if (selected) androidx.appcompat.R.attr.colorPrimary else M.attr.colorOnSurfaceVariant)
-            tab.setTextColor(color)
+            tab.children.forEachIndexed { index, child ->
+                (child as TextView).apply {
+                    isSelected = selected
+                    setTextColor(if (index == 0) color else ColorUtils.setAlphaComponent(color, 216))
+                }
+            }
             val bar = shape(if (selected) color else android.graphics.Color.TRANSPARENT, dp(3)).apply {
                 setBounds(0, 0, dp(29), dp(3))
             }
-            tab.setCompoundDrawables(null, null, null, bar)
+            (tab.getChildAt(tab.childCount - 1) as TextView).setCompoundDrawables(null, null, null, bar)
             if (selected) {
                 val firstLayout = last == null
                 tab.post {
@@ -276,7 +311,7 @@ class MainActivity : AppCompatActivity() {
             key.tooltipText = when {
                 isMore -> getString(R.string.picker_title)
                 isYear -> getString(R.string.year_title)
-                else -> draft.category.unit(requireNotNull(code)).name
+                else -> unitLabel(draft.category.unit(requireNotNull(code)))
             }
             key.tile(key.tone(style.first), ink, 15, 3)
             key.setPadding(dp(5), 0, dp(5), 0)
@@ -332,6 +367,7 @@ class MainActivity : AppCompatActivity() {
         val date = s.rates.book?.latest?.date?.format(dateFormat)
         val lastRecord = s.recent.firstOrNull { it.draft.category == draft.category }
         val currency = draft.category == Category.CURRENCY
+        marketButton.isVisible = currency
         detailIcon.setImageResource(if (currency) R.drawable.ic_rates else R.drawable.ic_history)
         formula.text = when {
             currency && p.basis == Basis.ANNUAL_RATE -> getString(R.string.fx_summary, p.year)
@@ -343,7 +379,7 @@ class MainActivity : AppCompatActivity() {
             lastRecord != null -> getString(R.string.history_summary, lastRecord.draft.input,
                 lastRecord.draft.selection.fromLabel(), DecimalMath.display(lastRecord.result),
                 lastRecord.draft.selection.toLabel())
-            else -> getString(R.string.pair_names, draft.category.unit(p.from).name, draft.category.unit(p.to).name)
+            else -> getString(R.string.pair_names, unitLabel(draft.category.unit(p.from)), unitLabel(draft.category.unit(p.to)))
         }
     }
 

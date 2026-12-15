@@ -24,6 +24,9 @@ internal object SmartParser {
     private val connector = Regex(
         """(?:可以兑换|可以换|能兑换|能换|换算成|转换成|换算为|折合成|相当于|折合|转换为|换算|换成|转成|转为|兑换|等于|等值|兑|换|转(?!每分)|是|->|=>|→|➜|=|≈|\binto\b|\bto\b)\s*(?:现在|今天)?(?:的)?\s*(?:多少|几)?|有多少|多少""",
         RegexOption.IGNORE_CASE)
+    private val destination = Regex("""\s+(?:a|en|à|em|para|nach|zu|auf)\s+""", RegexOption.IGNORE_CASE)
+    private val jpConversion = Regex("""^(.+?)(?:を|から)(.+?)(?:に|へ)(?:変换|换算|する|変换する|换算する)?$""")
+    private val krConversion = Regex("""^(.+?)(?:을|를|에서)\s*(.+?)(?:으로|로)(?:\s*변환)?$""")
     private val inWord = Regex("""(?<=\s)in(?=\s)""", RegexOption.IGNORE_CASE)
     private val annual = Regex("""年均汇率|年平均汇率|历史汇率|当年汇率|年均|annual(?:\s+(?:average|rate))?|historical rate""", RegexOption.IGNORE_CASE)
     private val usdYear = Regex("""(?:USD|美元|美金)\s*/?\s*(?:\[|\()\s*(\d{4})\s*(?:\]|\))""", RegexOption.IGNORE_CASE)
@@ -35,12 +38,13 @@ internal object SmartParser {
     private val white = Regex("""\s+""")
     private val mathWord = Regex("""乘以|除以|加上|减去|乘|除|减|加(?!元|币|拿大)""")
     private val thousands = Regex("""(?<![\d.,])([1-9]\d{0,2}(?:,\d{3})+)(?![\d,])""")
+    private val europeanGroups = Regex("""(?<![\d.,])([1-9]\d{0,2}(?:[. ]\d{3})+)(?=,\d)""")
     private val comma = Regex("""(?<=\d),(?=\d)""")
     private val spokenFraction = Regex("""(\d+)分之(\d+)""")
     private val mixedFraction = Regex("""(?<![\d.])(\d+)(?:\s+|又)(\d+)\s*/\s*(\d+)(?![\d.])""")
     private val betweenNumbers = Regex("""\d\s+\d""")
 
-    fun parse(raw: String, context: Draft): SmartRequest {
+    fun parse(raw: String, context: Draft, language: AppLanguage? = null): SmartRequest {
         if (raw.length > MAX_QUERY) fail(SmartIssue.LIMIT)
         val normalized = SmartLexicon.normalize(raw).trim()
         var text = if (normalized.lastOrNull() in listOf('?', '!', '。')) normalized.dropLast(1).trimEnd()
@@ -49,6 +53,9 @@ internal object SmartParser {
             .replace("块人民币", "人民币").replace("人民币元", "人民币").replace("元人民币", "人民币")
             .replace("个半小时", "小时半").replace("多少个", "多少")
         reversed.matchEntire(text)?.let { text = it.groupValues[2] + " → " + it.groupValues[1] }
+        for (pattern in listOf(jpConversion, krConversion)) {
+            pattern.matchEntire(text)?.let { text = it.groupValues[1] + " → " + it.groupValues[2] }
+        }
         text = SpokenNumbers.expand(text)
         val yearly = annual.containsMatchIn(text)
         text = text.replace(annual, "").trim()
@@ -66,7 +73,10 @@ internal object SmartParser {
         val year = vintage ?: 1975
         if (year !in (if (yearly) 1960 else 1913)..2025) fail(SmartIssue.INVALID_YEAR)
         text = text.replace("人民币", "CNY").replace("加拿大元", "CAD")
-        val marker = connector.find(text) ?: inWord.findAll(text).lastOrNull()
+        val marker = connector.find(text) ?: destination.findAll(text).lastOrNull {
+            // A preposition inside the unit name is not a destination ("cuillères à café").
+            findUnits(text.drop(it.range.last + 1)).isNotEmpty()
+        } ?: inWord.findAll(text).lastOrNull()
         var left = (marker?.let { text.take(it.range.first) } ?: text).trim()
         val right = marker?.let { text.drop(it.range.last + 1).trim() }
         if (right.isNullOrBlank() && marker != null) fail(SmartIssue.UNKNOWN)
@@ -79,6 +89,8 @@ internal object SmartParser {
             if (numerator.toBigDecimal() >= denominator.toBigDecimal()) fail(SmartIssue.UNKNOWN)
             "($whole+$numerator/$denominator)"
         }
+        val decimalComma = language in listOf(AppLanguage.ES, AppLanguage.FR, AppLanguage.DE, AppLanguage.PT)
+        if (decimalComma) left = europeanGroups.replace(left) { it.value.replace(".", "").replace(" ", "") }
         if (betweenNumbers.containsMatchIn(left)) fail(SmartIssue.UNKNOWN)
         left = left.replace(mathWord) {
             when (it.value.first()) {
@@ -88,7 +100,9 @@ internal object SmartParser {
                 else -> "÷"
             }
         }
-        left = thousands.replace(left) { it.value.replace(",", "") }
+        if (!decimalComma) {
+            left = thousands.replace(left) { it.value.replace(",", "") }
+        }
         left = left.replace(comma, ".")
         left = chineseHalf.replace(left) { it.groupValues[1] + ".5" + it.groupValues[2] }
         left = chineseHeight.replace(left) { it.groupValues[1] + "." + it.groupValues[2] + "米" }

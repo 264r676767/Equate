@@ -22,6 +22,7 @@
         <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/haptics" android:layout_width="match_parent" android:layout_height="54dp"
             android:text="@string/haptics" android:textSize="15sp" />
+        <include layout="@layout/language_action" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" android:text="@string/help" android:lineSpacingExtra="3dp"
             android:textColor="?attr/colorOnSurfaceVariant" android:textSize="14sp" />

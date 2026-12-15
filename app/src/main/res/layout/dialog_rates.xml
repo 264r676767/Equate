@@ -1,0 +1,93 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:focusable="true" android:focusableInTouchMode="true">
+    <TextView android:id="@+id/rates_heading" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingHorizontal="22dp"
+        android:paddingTop="16dp" android:paddingBottom="6dp"
+        android:text="@string/rates" android:textSize="23sp" android:letterSpacing="-0.02"
+        android:textColor="?attr/colorOnSurface" android:fontFamily="sans-serif-medium"/>
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/rate_tabs" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginHorizontal="16dp"
+        app:selectionRequired="true" app:singleSelection="true">
+        <com.google.android.material.button.MaterialButton android:id="@+id/intraday"
+            style="@style/Segment" android:text="@string/intraday" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/daily"
+            style="@style/Segment" android:text="@string/daily" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+    <ScrollView android:id="@+id/market_scroll" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:overScrollMode="ifContentScrolls"
+        android:scrollbarStyle="outsideOverlay">
+        <LinearLayout android:id="@+id/market_content" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:paddingHorizontal="14dp" android:orientation="vertical">
+            <TextView android:id="@+id/market_status" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:paddingHorizontal="6dp" android:paddingTop="7dp"
+                android:textColor="?attr/colorPrimary" android:fontFamily="sans-serif-medium"
+                android:accessibilityLiveRegion="polite" android:textSize="13sp" />
+            <TextView android:id="@+id/market_checked" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:paddingHorizontal="6dp" android:paddingTop="3dp"
+                android:paddingBottom="10dp" android:textSize="12sp" android:textColor="?attr/colorOnSurfaceVariant"/>
+            <LinearLayout android:id="@+id/market_card" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical"
+                android:paddingHorizontal="10dp" android:paddingVertical="7dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:id="@+id/market_base" style="@style/CurrencyMenu"
+                        android:contentDescription="@string/market_base" />
+                    <ImageButton android:id="@+id/market_swap" style="@style/ToolbarAction"
+                        android:layout_marginHorizontal="6dp" android:contentDescription="@string/swap"
+                        android:src="@drawable/ic_exchange" app:tint="?attr/colorOnPrimaryContainer"/>
+                    <TextView android:id="@+id/market_target" style="@style/CurrencyMenu"
+                        android:contentDescription="@string/market_target" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/market_values" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical">
+                    <LinearLayout android:id="@+id/amount_row" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <EditText android:id="@+id/market_amount" android:layout_width="0dp"
+                            android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp"
+                            android:hint="@string/market_amount" android:gravity="start|center_vertical"
+                            android:selectAllOnFocus="true" android:imeOptions="actionDone" android:singleLine="true"
+                            android:inputType="numberDecimal|numberSigned" android:maxLength="144"
+                            android:importantForAutofill="no" android:textSize="19sp"
+                            android:textColor="?attr/colorOnPrimaryContainer"
+                            android:textColorHint="?attr/colorOnSurfaceVariant" />
+                        <TextView android:id="@+id/market_unit" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:paddingHorizontal="6dp"
+                            android:textSize="15sp" android:textColor="?attr/colorOnPrimaryContainer"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/result_row" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <TextView android:id="@+id/market_result" android:layout_width="0dp"
+                            android:layout_weight="1" android:layout_height="50dp" android:maxLines="1"
+                            android:gravity="center_vertical" android:textSize="25sp"
+                            android:fontFamily="sans-serif-medium" android:textColor="?attr/colorOnPrimaryContainer"
+                            android:paddingStart="4dp" android:paddingEnd="0dp" android:focusable="true" />
+                        <ImageButton android:id="@+id/market_copy" style="@style/ToolbarAction"
+                            android:padding="13dp" android:src="@drawable/ic_copy"
+                            app:tint="?attr/colorOnPrimaryContainer" android:contentDescription="@string/copy" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:id="@+id/market_as_of" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:paddingHorizontal="4dp"
+                    android:paddingBottom="4dp" android:textSize="12sp" android:lineSpacingExtra="2dp"
+                    android:textColor="?attr/colorOnPrimaryContainer"/>
+            </LinearLayout>
+            <TextView android:id="@+id/market_note" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:paddingVertical="9dp"
+                android:paddingHorizontal="6dp" android:textSize="12sp" android:lineSpacingExtra="2dp"
+                android:textColor="?attr/colorOnSurfaceVariant"/>
+            <TextView android:id="@+id/market_list_heading" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:paddingHorizontal="6dp" android:paddingVertical="5dp"
+                android:textSize="13sp" android:fontFamily="sans-serif-medium"
+                android:textColor="?attr/colorPrimary"/>
+            <LinearLayout android:id="@+id/market_rows" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+    <TextView android:id="@+id/market_attribution" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:minHeight="38dp" android:gravity="center"
+        android:paddingHorizontal="10dp" android:textSize="12sp" android:focusable="true"
+        android:textColor="?attr/colorPrimary" android:background="?attr/selectableItemBackground"/>
+</LinearLayout>

@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Equate</string>
     <string name="welcome">欢迎使用 Equate</string>
     <string name="intro">轻点单位选择换算目标，长按设为源单位。</string>
     <string name="welcome_note">轻点「智能换算」，试试输入“5英尺8英寸换厘米”。断网也能查汇率。</string>
@@ -41,10 +40,8 @@
     <string name="cpi_note">按美国 CPI-U 调整至 2025 年购买力，再用所示日期的欧洲央行参考汇率折算。</string>
     <string name="annual_note">采用世界银行发布的当年美元平均汇率。各币种可用的年份不同。</string>
     <string name="rates">汇率</string>
-    <string name="source_caption">数据来自欧洲央行，仅供参考。</string>
     <string name="data_information">数据及许可</string>
     <string name="libraries">开源许可</string>
-    <string name="refresh">刷新汇率</string>
     <string name="refreshing">正在更新汇率…</string>
     <string name="offline">离线 · 使用已保存的汇率</string>
     <string name="saved_rates">更新失败 · 使用已保存的汇率</string>
@@ -71,5 +68,4 @@
     <string name="pair_names">%1$s → %2$s</string>
     <string name="record_heading">%1$s · %2$s</string>
     <string name="record_entry">%1$s %2$s</string>
-    <string name="historical_hint">轻点 USD/[年份] 更改年份或计算方式。</string>
 </resources>

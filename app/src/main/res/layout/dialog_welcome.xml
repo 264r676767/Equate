@@ -2,9 +2,9 @@
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="vertical" android:paddingHorizontal="25dp" android:paddingTop="20dp"
     android:paddingBottom="8dp">
-    <ImageView android:layout_width="39dp" android:layout_height="39dp"
+    <ImageView android:id="@+id/welcome_logo" android:layout_width="39dp" android:layout_height="39dp"
         android:src="@drawable/ic_equate" android:importantForAccessibility="no" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+    <TextView android:id="@+id/welcome_title" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="12dp" android:letterSpacing="-0.03"
         android:text="@string/welcome" android:textSize="23sp" android:textStyle="bold"
         android:textColor="?attr/colorOnSurface" />
@@ -14,4 +14,5 @@
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="10dp" android:text="@string/welcome_note" android:textSize="14sp"
         android:lineSpacingExtra="2dp" android:textColor="?attr/colorOnSurfaceVariant" />
+    <include layout="@layout/language_action" />
 </LinearLayout>

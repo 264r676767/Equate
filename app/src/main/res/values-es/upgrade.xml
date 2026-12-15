@@ -1,0 +1,59 @@
+<resources>
+    <string name="language">Idioma</string>
+    <string name="language_title">Idioma / Language</string>
+    <string name="language_system">Usar idioma del sistema</string>
+    <string name="language_ip">Automático por IP</string>
+    <string name="language_ip_hint">Adapta el idioma al país o región de tu red. También puedes elegirlo abajo.</string>
+    <string name="language_progress">Detectando región…</string>
+    <string name="language_unavailable">No se detectó la región. Se usará el último idioma o el del sistema.</string>
+    <string name="language_region">Región de red · %1$s (%2$s)</string>
+    <string name="language_consent">Country.is verá tu IP pública para identificar el país o la región. Equate lo comprueba al abrir la app cada día y al cambiar de red. Solo guarda la región y la hora, sin IP ni GPS. Una VPN puede afectar al resultado. Elige otro modo para desactivar la detección.</string>
+    <string name="language_check">Volver a detectar</string>
+    <string name="language_enable">Activar</string>
+    <string name="checked_at">Última conexión correcta · %1$s</string>
+    <string name="smart_local">Moneda local</string>
+    <string name="market_short">Mercado</string>
+    <string name="intraday">Intradía</string>
+    <string name="daily">Diario · BCE</string>
+    <string name="market_refresh">Actualizar</string>
+    <string name="market_base">Moneda base</string>
+    <string name="market_target">Moneda de destino</string>
+    <string name="market_amount">Importe</string>
+    <string name="market_offline">Sin conexión · sin cotizaciones intradía</string>
+    <string name="market_failed">No se pudieron cargar los tipos</string>
+    <string name="market_stale">Cotización anterior</string>
+    <string name="market_reference">Valor de referencia</string>
+    <string name="market_closed">Mercado cerrado</string>
+    <string name="market_indicative">Tipos orientativos de mercado</string>
+    <string name="market_bundled">Tipos de referencia incluidos</string>
+    <string name="market_connect">Conéctate para ver las últimas cotizaciones.</string>
+    <string name="market_alternative">Los tipos diarios del BCE están disponibles sin conexión.</string>
+    <string name="market_date">Cotización del %1$s</string>
+    <string name="market_delay">Retraso de %1$d min</string>
+    <string name="market_info">Se comprueba cada 5 min en esta vista. Solo orientativo. Un asterisco indica un tipo anterior.</string>
+    <string name="daily_info">La calculadora usa los tipos del BCE, publicados los días laborables. Se comprueban cada día con conexión.</string>
+    <string name="market_present">Esta vista usa divisas actuales. Se conserva el año en la calculadora.</string>
+    <string name="market_list">Por 1 %1$s · Estrella para fijar</string>
+    <string name="market_recent">Se acaba de comprobar</string>
+    <string name="pin_currency">Fijar %1$s</string>
+    <string name="unpin_currency">Soltar %1$s</string>
+    <string name="ecb_credit">Banco Central Europeo · Referencia</string>
+    <string-array name="category_names">
+        <item>Moneda</item>
+        <item>Área</item>
+        <item>Longitud</item>
+        <item>Peso</item>
+        <item>Temperatura</item>
+        <item>Volumen</item>
+        <item>Velocidad</item>
+        <item>Tiempo</item>
+        <item>Consumo</item>
+        <item>Datos</item>
+        <item>Presión</item>
+        <item>Energía</item>
+        <item>Potencia</item>
+        <item>Ángulo</item>
+        <item>Frecuencia</item>
+        <item>Cocina</item>
+    </string-array>
+</resources>

@@ -14,6 +14,12 @@ internal object SmartLexicon {
         raw.replace(attachedFraction, " ").replace("″", "\"").replace("′", "'"), Normalizer.Form.NFKC
     ).replace('⁄', '/').replace('μ', 'u').replace(raised, "").replace('’', '\'').replace('”', '"')
         .replace('‘', '\'').replace('“', '"').replace('−', '-').replace('–', '-')
+        .replace('換', '换').replace('轉', '转').replace('幣', '币').replace('鐘', '钟')
+        .replace('點', '点').replace('請', '请').replace('問', '问').replace('時', '时')
+        .replace('個', '个').replace('萬', '万').replace('億', '亿').replace('負', '负')
+        .replace('兌', '兑').replace('匯', '汇').replace('歷', '历').replace('為', '为')
+        .replace('兩', '两').replace('於', '于').replace('減', '减').replace('塊', '块')
+        .replace("釐米", "厘米").replace("納米", "纳米").replace("攝氏", "摄氏").replace("華氏", "华氏")
 
     private val spaces = Regex("""\s+""")
     fun compact(text: String) = normalize(text).replace(spaces, "")
@@ -39,6 +45,10 @@ internal object SmartLexicon {
             val name = unit.name
             add(ref, unit.symbol)
             add(ref, name)
+            UnitNames.aliases(unit).forEach { alias ->
+                add(ref, alias)
+                if (alias.length > 3 && alias.endsWith('s')) add(ref, alias.dropLast(1))
+            }
             if (name.endsWith("s", ignoreCase = true) && !name.endsWith("us", ignoreCase = true)) {
                 add(ref, name.dropLast(1))
             }
@@ -59,9 +69,13 @@ internal object SmartLexicon {
         }
         variants(Category.LENGTH, "ft", "'", "foot")
         variants(Category.LENGTH, "in", "\"", "inch")
-        variants(Category.LENGTH, "m", "mtr")
+        variants(Category.LENGTH, "m", "mtr", "metro", "mètre")
+        variants(Category.LENGTH, "km", "キロ", "키로미터", "quilómetros", "kilometros")
+        variants(Category.LENGTH, "cm", "センチ", "센티", "centimetros")
+        variants(Category.LENGTH, "mm", "ミリ")
+        variants(Category.LENGTH, "ft", "pie", "pé", "Fuss")
         variants(Category.LENGTH, "µm", "micron")
-        variants(Category.WEIGHT, "kg", "kilo", "kilos")
+        variants(Category.WEIGHT, "kg", "kilo", "kilos", "quilos", "公斤", "키로그램", "킬로", "キログラム")
         variants(Category.WEIGHT, "lb", "pound")
         variants(Category.AREA, "IN²", "square inch", "平方吋")
         variants(Category.AREA, "FT²", "square foot")
@@ -70,7 +84,9 @@ internal object SmartLexicon {
         variants(Category.VOLUME, "L", "公升")
         variants(Category.VOLUME, "gal", "gallon", "gallons", "加仑")
         variants(Category.VOLUME, "m³", "立方", "cubic metre")
-        variants(Category.TIME, "h", "hrs", "钟头", "hr")
+        variants(Category.TIME, "h", "hrs", "钟头", "hr", "Stunde")
+        variants(Category.TIME, "min", "Minute", "分間")
+        variants(Category.TIME, "s", "Sekunde", "秒間")
         variants(Category.TIME, "min", "mins")
         variants(Category.TIME, "s", "secs", "秒钟")
         variants(Category.TIME, "yr", "yrs")
@@ -84,7 +100,11 @@ internal object SmartLexicon {
         variants(Category.CURRENCY, "CNY", "块", "块钱", "人民币元", "yuan", "rmb元")
         variants(Category.CURRENCY, "HKD", "港纸", "港幣", "HK dollars")
         variants(Category.CURRENCY, "CAD", "加拿大元", "加拿大币", "CA$")
-        variants(Category.CURRENCY, "GBP", "pounds sterling")
+        variants(Category.CURRENCY, "GBP", "pounds sterling", "libra esterlina", "livres sterling")
+        variants(Category.CURRENCY, "USD", "dólar", "dólares", "dolares", "dólares americanos", "dollars américains", "ドル", "달러")
+        variants(Category.CURRENCY, "CNY", "元人民币", "人民元", "위안", "yuanes", "yuans")
+        variants(Category.CURRENCY, "JPY", "円", "엔", "日幣", "yenes", "iens", "ienes")
+        variants(Category.CURRENCY, "KRW", "원", "ウォン")
         variants(Category.CURRENCY, "EUR", "欧", "euros")
         variants(Category.CURRENCY, "JPY", "日圆", "yen")
         variants(Category.COOKING, "cup", "杯", "cups", "量杯")

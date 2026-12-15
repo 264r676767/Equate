@@ -36,7 +36,8 @@ import kotlinx.coroutines.launch
 
 enum class PickerMode { SOURCE, TARGET, MORE, YEAR }
 
-private data class Choice(val label: String, val code: String, val detail: String, val selected: Boolean)
+private data class Choice(val label: String, val code: String, val detail: String, val selected: Boolean,
+    val local: String? = null)
 private class Choices : BaseAdapter() {
     var rows = listOf<Choice>()
         set(value) {
@@ -52,6 +53,11 @@ private class Choices : BaseAdapter() {
         val detail = view.findViewById<TextView>(R.id.detail)
         val row = rows[position]
         title.text = row.label
+        val localized = view.findViewById<TextView>(R.id.localized_unit)
+        localized.isVisible = row.local != null
+        localized.text = row.local
+        title.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, if (row.local == null) 16f else 12f)
+        title.minHeight = title.dp(if (row.local == null) 42 else 21)
         // The name is itself an accessible click target. Tapping the preview also selects the row.
         title.setOnClickListener {
             val list = parent as ListView
@@ -188,12 +194,18 @@ class PickerDialog : DialogFragment() {
         val draft = vm.state.value.draft
         val pair = draft.selection
         val active = if (second) pair.to else pair.from
-        return draft.category.search(query).map { unit ->
+        val matches = draft.category.search(query)
+        val localized = if (query.isBlank()) emptyList() else draft.category.units.filter {
+            requireContext().unitLabel(it).contains(query, ignoreCase = true)
+        }
+        return (matches + localized).distinct().map { unit ->
             val (preview, value) = vm.sample(unit.symbol, side, mode == PickerMode.MORE)
             val text = if (value == null) getString(R.string.no_quote) else getString(
                 R.string.rate_preview, preview.fromLabel(), DecimalMath.display(value, 6), preview.toLabel()
             )
-            Choice(unit.name, unit.symbol, text, unit.symbol == active)
+            val local = requireContext().unitLabel(unit)
+            // Keep the stable English name as the selectable android:id/text1 item.
+            Choice(unit.name, unit.symbol, text, unit.symbol == active, local.takeUnless { it == unit.name })
         }
     }
 

@@ -1,0 +1,17 @@
+  JOB androidx.work.systemjobscheduler:u0a151/0: a67ba9d @androidx.work.systemjobscheduler@com.llamacorp.equate/androidx.work.impl.background.systemjob.SystemJobService
+    Source: uid=u0a151 user=0 pkg=com.llamacorp.equate
+      Service: com.llamacorp.equate/androidx.work.impl.background.systemjob.SystemJobService
+    Required constraints: CONNECTIVITY FLEXIBILITY [0x10200000]
+    Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Unsatisfied constraints: CONNECTIVITY [0x10000000]
+    Enqueue time: -1m30s500ms
+    Run time: earliest=none, latest=none, original latest=none
+  JOB androidx.work.systemjobscheduler:u0a151/1: b747b12 @androidx.work.systemjobscheduler@com.llamacorp.equate/androidx.work.impl.background.systemjob.SystemJobService
+    Source: uid=u0a151 user=0 pkg=com.llamacorp.equate
+      Service: com.llamacorp.equate/androidx.work.impl.background.systemjob.SystemJobService
+      Minimum latency: +5h59m59s988ms
+    Required constraints: TIMING_DELAY CONNECTIVITY FLEXIBILITY [0x90200000]
+    Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Unsatisfied constraints: TIMING_DELAY CONNECTIVITY [0x90000000]
+    Enqueue time: -1m30s487ms
+    Run time: earliest=+5h58m29s501ms, latest=none, original latest=none

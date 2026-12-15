@@ -1,0 +1,10 @@
+PASS values 146 localized messages, 16 categories, format arguments match
+PASS values-zh 146 localized messages, 16 categories, format arguments match
+PASS values-b+zh+Hant 146 localized messages, 16 categories, format arguments match
+PASS values-ja 146 localized messages, 16 categories, format arguments match
+PASS values-ko 146 localized messages, 16 categories, format arguments match
+PASS values-es 146 localized messages, 16 categories, format arguments match
+PASS values-fr 146 localized messages, 16 categories, format arguments match
+PASS values-de 146 localized messages, 16 categories, format arguments match
+PASS values-pt 146 localized messages, 16 categories, format arguments match
+PASS manifest locale configuration, all nine supported locales

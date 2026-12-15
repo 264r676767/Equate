@@ -2,7 +2,7 @@ package com.llamacorp.equate.core
 
 import java.math.BigDecimal
 
-enum class Suggestion { REQUESTED, RECENT, SCALE, COMMON }
+enum class Suggestion { REQUESTED, RECENT, LOCAL, SCALE, COMMON }
 
 data class SmartOffer(
     val draft: Draft,
@@ -27,9 +27,11 @@ object SmartConverter {
         query: String,
         context: Draft,
         rates: RateBook?,
-        recent: List<Draft> = emptyList()
+        recent: List<Draft> = emptyList(),
+        localCurrency: String? = null,
+        language: AppLanguage? = null
     ): SmartResponse = try {
-        val request = SmartParser.parse(query, context)
+        val request = SmartParser.parse(query, context, language)
         val amount = Expression.evaluate(request.expression)
         val targets = linkedMapOf<String, Suggestion>()
         fun offer(to: String, reason: Suggestion) {
@@ -42,6 +44,8 @@ object SmartConverter {
                 pair.basis == request.basis && (!pair.historical || pair.year == request.year) &&
                 pair.validFor(it.category)
         }?.let { offer(it.selection.to, Suggestion.RECENT) }
+        if (request.category == Category.CURRENCY && localCurrency != null &&
+            Category.CURRENCY.contains(localCurrency)) offer(localCurrency, Suggestion.LOCAL)
         fit(request, amount)?.let { offer(it, Suggestion.SCALE) }
         common.getValue(request.category).forEach { offer(it, Suggestion.COMMON) }
         request.category.units.forEach { offer(it.symbol, Suggestion.COMMON) }

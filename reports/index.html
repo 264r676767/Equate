@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Equate 3.2.0 · 多语言与汇率验收</title>
+<link rel="stylesheet" href="3.2.0/inspector.css">
+<script src="3.2.0/evidence.js" defer></script>
+<script src="3.2.0/inspector.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><svg width="37" height="37" viewBox="0 0 32 32" aria-hidden="true"><path fill="#5844cf" d="M9 4.5H28C30.8 4.5 32 7.3 30.4 9.4L27 13.3H4.6L7 6.8Q7.7 4.5 9 4.5Z"/><path fill="#8d7bff" d="M23 27.5H4C1.2 27.5 0 24.7 1.6 22.6L5 18.7H27.4L25 25.2Q24.3 27.5 23 27.5Z"/></svg>Equate</div>
+    <span class="version">3.2.0</span>
+    <nav><a href="#screens">更多画面</a><a href="../docs/语言与行情升级验收.md">验收报告</a><a class="apk" href="../docs/实验二开发过程.md">开发过程</a></nav>
+  </div>
+</header>
+<main>
+  <section class="lead">
+    <div><p class="eyebrow">ANDROID &nbsp; / &nbsp; EQUATE 3.2.0</p><h1>多语言与汇率验收</h1></div>
+    <label>查看记录<select id="device">
+      <option value="languages">新版 · 语言与行情</option>
+      <option value="r8-api36">Android 16 · 中文安装包</option>
+      <option value="r8-api35">Android 15 · 英文安装包</option>
+      <option value="r8-api26">Android 8 · 小屏安装包</option>
+      <option value="api26">Android 8 · Debug</option>
+      <option value="api35">Android 15 · Debug</option>
+      <option value="api36">Android 16 · Debug</option>
+    </select></label>
+  </section>
+  <section class="stage">
+    <aside><div id="steps" aria-label="验收步骤"></div>
+    <div class="extra"><a id="log" href="3.2.0/logs/languages.txt">查看运行日志 ↗</a><a href="3.2.0/logs/hierarchy-check.txt">控件树复核 ↗</a></div></aside>
+    <figure>
+      <div id="display" class="display">
+        <img id="shot" src="3.2.0/evidence/languages/home-zh.png" alt="简体中文首页">
+        <div id="focus" hidden></div>
+      </div>
+      <figcaption><a id="png" target="_blank" rel="noopener">原始 PNG</a><span id="dimensions"></span><a id="xml" target="_blank" rel="noopener">控件树 XML</a></figcaption>
+    </figure>
+    <section class="detail" aria-live="polite">
+      <p class="eyebrow" id="part"></p>
+      <h2 id="title"></h2>
+      <p id="description"></p>
+      <div class="nodes-head"><strong>原生控件</strong><span id="count"></span></div>
+      <p class="hint">选择一行，在截图中标出控件位置。</p>
+      <div id="nodes"></div>
+      <p id="className"></p>
+    </section>
+  </section>
+  <section id="screens">
+    <p class="eyebrow">EQUATE 3.2.0</p>
+    <h2>两套汇率，一键切换</h2>
+    <p>点击货币分类下的「行情」查看盘中指示价，或切换至欧洲央行每日参考价。报价时间与联网检查时间分别显示。盘中页打开时每 5 分钟检查一次，<a href="https://exchangerate.dev">Rates by Exchangerate.dev</a> 免费行情约延迟 15 分钟，仅供参考。</p>
+    <div class="links proof-links"><a href="3.2.0/logs/online.txt">联网刷新与离线恢复</a><a href="3.2.0/logs/upgrade.txt">从 3.1.0 覆盖安装</a><a href="3.2.0/logs/jvm.txt">43 项 JVM 测试</a><a href="3.2.0/logs/signature.txt">安装包校验</a></div>
+    <div class="grid">
+      <a href="3.2.0/evidence/languages/language-picker.png"><img src="3.2.0/evidence/languages/language-picker.png" loading="lazy" alt="选择语言的界面"><b>跟随系统、按 IP 或手动选择</b></a>
+      <a href="3.2.0/evidence/languages/daily-zh.png"><img src="3.2.0/evidence/languages/daily-zh.png" loading="lazy" alt="每日参考价"><b>离线每日参考价</b></a>
+      <div>
+        <a href="3.2.0/screenshots/daily-landscape.png"><img src="3.2.0/screenshots/daily-landscape.png" loading="lazy" alt="小屏横屏查看汇率"><b>小屏横向换算</b></a>
+        <article class="verify">
+          <h3>真实联网检查</h3>
+          <p>12 月 14 日，Android 15 模拟器</p>
+          <dl><dt>手动检查成功</dt><dd>16:09:18</dd>
+          <dt>下一次自动成功</dt><dd>16:14:19</dd>
+          <dt>断网重启</dt><dd>两份缓存可用</dd></dl>
+          <a href="3.2.0/logs/work-schedule.txt">查看后台任务注册记录 ↗</a>
+        </article>
+      </div>
+    </div>
+    <p class="eyebrow">SMART CONVERT</p>
+    <h2>从输入到继续计算</h2>
+    <p>点击查看设备原图。前四个分类同时保留原始英文标签，单位快捷键和 OK 按钮保留约定文字。</p>
+    <div class="grid">
+      <a href="3.2.0/evidence/r8-api36/14-home.png"><img src="3.2.0/evidence/r8-api36/14-home.png" loading="lazy" alt="中文首页"><b>中文首页</b></a>
+      <a href="3.2.0/evidence/r8-api36/27-ambiguous.png"><img src="3.2.0/evidence/r8-api36/27-ambiguous.png" loading="lazy" alt="选择人民币或日元"><b>辨别 ¥ 的币种</b></a>
+      <div>
+        <a href="3.2.0/evidence/api26/13-smart-landscape.png"><img src="3.2.0/evidence/api26/13-smart-landscape.png" loading="lazy" alt="小屏分栏"><b>Android 8 小屏横向输入</b></a>
+        <a href="3.2.0/evidence/api36/13-smart-landscape.png"><img src="3.2.0/evidence/api36/13-smart-landscape.png" loading="lazy" alt="Android 16 分栏"><b>Android 16 横向输入</b></a>
+      </div>
+    </div>
+    <div class="links"><a href="3.2.0/evidence/r8-api36/19-duration.png">中文时长</a><a href="3.2.0/evidence/r8-api36/22-annual.png">年均汇率</a><a href="3.2.0/evidence/r8-api36/25-continue.png">连续计算</a><a href="3.2.0/evidence/r8-api36/26-fractions.png">带分数</a><a href="3.2.0/evidence/r8-api36/17-smart-restored.png">进程恢复</a><a href="3.2.0/screenshots/home-dark.png">深色首页</a><a href="3.2.0/screenshots/daily-dark.png">深色汇率</a><a href="3.2.0/screenshots/ip-consent.png">IP 匹配说明</a><a href="3.2.0/screenshots/ip-offline.png">无网络时的语言选择</a><a href="3.2.0/screenshots/upgrade-restored.png">升级后恢复记录</a><a href="3.2.0/logs/build.txt">构建日志</a><a href="3.2.0/logs/installed-apk.txt">安装核对</a><a href="3.2.0/logs/apk-contents.txt">包内容核对</a></div>
+  </section>
+  <footer>应用验收 · 2026-12-14 &nbsp; / &nbsp; com.llamacorp.equate &nbsp; / &nbsp; <a href="../THIRD_PARTY_LICENSES.md">许可与来源</a></footer>
+</main>
+</body>
+</html>

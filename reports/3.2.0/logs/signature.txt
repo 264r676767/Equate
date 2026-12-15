@@ -1,0 +1,91 @@
+Equate-3.2.0.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 5d799d787444e374018a6da89cec95a6d6e2f9d13cca456d2deee35aab0057d8
+Signer #1 certificate SHA-1 digest: e5a3c06636d3b0d915922129e7b17987bf45f342
+Signer #1 certificate MD5 digest: 192b22745e658021226c1ab20f713053
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 2a5276113aa6ac30adabf764a3c3db3e5eddb8b94d65100e917b4456c32a7838
+Signer #1 public key SHA-1 digest: c3053e19f5838d4d0b2aa53b5d2eadd9f9b094c4
+Signer #1 public key MD5 digest: 33630b08a4b4054b0a15e0bc8a3e1053
+zipalign PASS
+package: name='com.llamacorp.equate' versionCode='32001' versionName='3.2.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'26'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='com.llamacorp.equate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+launchable-activity: name='com.llamacorp.equate.ui.MainActivity'  label='' icon=''
+locales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-419' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh' 'zh-CN' 'zh-HK' 'zh-Hant' 'zh-TW' 'zu'
+qa/Equate-3.2.0-debug.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 5d799d787444e374018a6da89cec95a6d6e2f9d13cca456d2deee35aab0057d8
+Signer #1 certificate SHA-1 digest: e5a3c06636d3b0d915922129e7b17987bf45f342
+Signer #1 certificate MD5 digest: 192b22745e658021226c1ab20f713053
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 2a5276113aa6ac30adabf764a3c3db3e5eddb8b94d65100e917b4456c32a7838
+Signer #1 public key SHA-1 digest: c3053e19f5838d4d0b2aa53b5d2eadd9f9b094c4
+Signer #1 public key MD5 digest: 33630b08a4b4054b0a15e0bc8a3e1053
+zipalign PASS
+package: name='com.llamacorp.equate' versionCode='32001' versionName='3.2.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'26'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='com.llamacorp.equate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-debuggable
+launchable-activity: name='com.llamacorp.equate.ui.MainActivity'  label='' icon=''
+locales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-419' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh' 'zh-CN' 'zh-HK' 'zh-Hant' 'zh-TW' 'zu'
+qa/Equate-3.2.0-androidTest.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 5d799d787444e374018a6da89cec95a6d6e2f9d13cca456d2deee35aab0057d8
+Signer #1 certificate SHA-1 digest: e5a3c06636d3b0d915922129e7b17987bf45f342
+Signer #1 certificate MD5 digest: 192b22745e658021226c1ab20f713053
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 2a5276113aa6ac30adabf764a3c3db3e5eddb8b94d65100e917b4456c32a7838
+Signer #1 public key SHA-1 digest: c3053e19f5838d4d0b2aa53b5d2eadd9f9b094c4
+Signer #1 public key MD5 digest: 33630b08a4b4054b0a15e0bc8a3e1053
+zipalign PASS
+package: name='com.llamacorp.equate.test' versionCode='' versionName='' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'26'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.REORDER_TASKS'
+application-debuggable
+locales: '--_--'
+Equate-3.2.0.apk: OK
+qa/Equate-3.2.0-androidTest.apk: OK
+qa/Equate-3.2.0-debug.apk: OK
+qa/Equate-3.2.0-release-unsigned.apk: OK

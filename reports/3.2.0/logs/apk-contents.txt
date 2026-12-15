@@ -1,0 +1,14 @@
+Equate-3.0.0-optimized-test.apk
+Signer #1 certificate SHA-256 digest: 01008679e6488df7a57637a2531f79d3c911c9066d40cbbcf0543d57934f4ae8
+Equate-3.1.0.apk
+Signer #1 certificate SHA-256 digest: 5d799d787444e374018a6da89cec95a6d6e2f9d13cca456d2deee35aab0057d8
+Equate-3.2.0.apk
+Signer #1 certificate SHA-256 digest: 5d799d787444e374018a6da89cec95a6d6e2f9d13cca456d2deee35aab0057d8
+PASS assets/notices.txt 885744630158deb61b56f3a958e7fd05baa4dc5c76ee5adf2169c197f670b692
+PASS assets/cpi-us.csv 1dcc41019f56cfc37fef825f5266f3f05ced13c00272ea72248daaf615ebf5bc
+PASS assets/ecb-daily.xml 4ef29add9d31dfdd2f962b4b9fdf8409aef93cfc80c941f2f85d50f7d8b4529f
+PASS assets/wdi-usd.csv 533c806d5528e540d407b970761e5117b5ffad00701467eeafc7b1cbc3611977
+PASS assets/licenses/runtime-components.txt ad78580d7a3c173f19b79ffa10e4f8f81a497da28ccdb547d9f321694f74683e
+PASS assets/licenses/Apache-2.0.txt cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+PASS ZIP CRC and no private key or private device cache
+PASS release variant non-debuggable, min 26, target 36, no GPS or location permissions

@@ -91,11 +91,16 @@ class AdaptiveLayout(private val binding: ActivityMainBinding) {
         val visible = if (room.inDp() > 515) 6 else 4
         val width = room / visible
         binding.header.categories.children.forEachIndexed { i, view ->
-            val tab = view as TextView
+            val box = view as LinearLayout
+            val tab = box.getChildAt(0) as TextView
             val size = if (width.inDp() < 72) 13 else if (width.inDp() < 82) 14 else 15
-            tab.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size.toFloat())
+            if (box.childCount > 1) {
+                tab.setAutoSizeTextTypeUniformWithConfiguration(8, size, 1, TypedValue.COMPLEX_UNIT_DIP)
+                (box.getChildAt(1) as TextView).setAutoSizeTextTypeUniformWithConfiguration(
+                    8, 11, 1, TypedValue.COMPLEX_UNIT_DIP)
+            } else tab.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size.toFloat())
             val actual = if (i < 4) width else maxOf(width, tab.paint.measureText(tab.text.toString()).roundToInt() + px(24))
-            if (tab.layoutParams.width != actual) tab.updateLayoutParams { this.width = actual }
+            if (box.layoutParams.width != actual) box.updateLayoutParams { this.width = actual }
         }
     }
 

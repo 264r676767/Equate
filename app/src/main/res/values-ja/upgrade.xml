@@ -1,0 +1,59 @@
+<resources>
+    <string name="language">言語</string>
+    <string name="language_title">言語 / Language</string>
+    <string name="language_system">システムに合わせる</string>
+    <string name="language_ip">IP で自動選択</string>
+    <string name="language_ip_hint">接続先の国や地域に応じて表示言語を選びます。下から手動でも選択できます。</string>
+    <string name="language_progress">地域を確認中…</string>
+    <string name="language_unavailable">地域を確認できません。前回またはシステムの言語を使います。</string>
+    <string name="language_region">ネットワーク地域 · %1$s（%2$s）</string>
+    <string name="language_consent">Country.is に公開 IP アドレスが伝わり、国や地域を判定します。毎日の起動時やネットワーク変更時に確認します。アプリが保存するのは地域と確認時刻のみで、IP は保存せず GPS も使用しません。VPN で結果が変わる場合があります。別の設定に切り替えると停止します。</string>
+    <string name="language_check">地域を再確認</string>
+    <string name="language_enable">有効にする</string>
+    <string name="checked_at">最終確認 · %1$s</string>
+    <string name="smart_local">現地通貨</string>
+    <string name="market_short">相場</string>
+    <string name="intraday">日中レート</string>
+    <string name="daily">日次 · ECB</string>
+    <string name="market_refresh">更新</string>
+    <string name="market_base">基準通貨</string>
+    <string name="market_target">換算先通貨</string>
+    <string name="market_amount">金額</string>
+    <string name="market_offline">オフライン · 日中レートなし</string>
+    <string name="market_failed">取得できませんでした</string>
+    <string name="market_stale">古いレート</string>
+    <string name="market_reference">参考レート</string>
+    <string name="market_closed">取引時間外</string>
+    <string name="market_indicative">日中の参考レート</string>
+    <string name="market_bundled">内蔵の参考レート</string>
+    <string name="market_connect">ネットに接続すると最新レートを取得できます。</string>
+    <string name="market_alternative">オフラインでは ECB の日次レートを使えます。</string>
+    <string name="market_date">レート時刻 %1$s</string>
+    <string name="market_delay">約 %1$d 分遅れ</string>
+    <string name="market_info">画面を開いている間は 5 分ごとに確認します。参考値です。古いレートには * が付きます。</string>
+    <string name="daily_info">メイン画面では ECB が営業日に公表する参考レートを使います。接続時は毎日更新を確認します。</string>
+    <string name="market_present">ここでは現在の通貨で換算します。メイン画面の年はそのままです。</string>
+    <string name="market_list">1 %1$s あたり · 星で固定</string>
+    <string name="market_recent">確認したばかりです</string>
+    <string name="pin_currency">%1$s を固定</string>
+    <string name="unpin_currency">%1$s の固定を解除</string>
+    <string name="ecb_credit">欧州中央銀行 · 参考レート</string>
+    <string-array name="category_names">
+        <item>通貨</item>
+        <item>面積</item>
+        <item>長さ</item>
+        <item>重さ</item>
+        <item>温度</item>
+        <item>体積</item>
+        <item>速度</item>
+        <item>時間</item>
+        <item>燃費</item>
+        <item>データ</item>
+        <item>圧力</item>
+        <item>エネルギー</item>
+        <item>電力</item>
+        <item>角度</item>
+        <item>周波数</item>
+        <item>料理</item>
+    </string-array>
+</resources>

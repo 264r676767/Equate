@@ -1,0 +1,7 @@
+<com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/language_button" style="@style/Widget.Material3.Button.TonalButton"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="52dp" android:layout_marginTop="8dp" android:paddingHorizontal="10dp"
+    android:textSize="14sp" android:textAllCaps="false" android:text="@string/language"
+    app:icon="@drawable/ic_language" app:iconGravity="textStart" app:iconSize="20dp" />

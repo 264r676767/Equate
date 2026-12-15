@@ -1,0 +1,59 @@
+<resources>
+    <string name="language">语言</string>
+    <string name="language_title">语言 / Language</string>
+    <string name="language_system">跟随系统</string>
+    <string name="language_ip">按 IP 自动选择</string>
+    <string name="language_ip_hint">根据网络所在国家或地区选择语言，也可以在下方手动指定。</string>
+    <string name="language_progress">正在识别网络地区…</string>
+    <string name="language_unavailable">暂时无法识别地区，沿用上次匹配的语言或跟随系统。</string>
+    <string name="language_region">网络地区 · %1$s（%2$s）</string>
+    <string name="language_consent">启用后，Equate 会在每天打开应用或网络变化时连接 Country.is。该服务会看到你的公网 IP，用于判断国家或地区。应用只保存地区和检查时间，不保存 IP，也不使用 GPS。VPN 可能影响结果。切换到其他模式即可停止识别。</string>
+    <string name="language_check">重新识别地区</string>
+    <string name="language_enable">启用</string>
+    <string name="checked_at">上次检查成功 · %1$s</string>
+    <string name="smart_local">所在地区货币</string>
+    <string name="market_short">行情</string>
+    <string name="intraday">盘中行情</string>
+    <string name="daily">每日参考价</string>
+    <string name="market_refresh">刷新</string>
+    <string name="market_base">基准货币</string>
+    <string name="market_target">目标货币</string>
+    <string name="market_amount">金额</string>
+    <string name="market_offline">离线 · 暂无盘中报价</string>
+    <string name="market_failed">无法获取行情</string>
+    <string name="market_stale">较早的报价</string>
+    <string name="market_reference">参考报价</string>
+    <string name="market_closed">已休市</string>
+    <string name="market_indicative">盘中参考报价</string>
+    <string name="market_bundled">应用内置参考价</string>
+    <string name="market_connect">联网后可获取最新行情。</string>
+    <string name="market_alternative">切到「每日参考价」即可离线换算。</string>
+    <string name="market_date">报价时间 %1$s</string>
+    <string name="market_delay">延迟约 %1$d 分钟</string>
+    <string name="market_info">本页打开时每 5 分钟检查一次。行情仅供参考，星号表示较早的报价。</string>
+    <string name="daily_info">主换算器使用欧洲央行参考价。欧洲央行在工作日发布，联网时应用每天自动检查更新。</string>
+    <string name="market_present">此页按现值换算，主界面的历史年份保持不变。</string>
+    <string name="market_list">每 1 %1$s 可兑换 · 点星标置顶</string>
+    <string name="market_recent">刚刚已检查</string>
+    <string name="pin_currency">置顶 %1$s</string>
+    <string name="unpin_currency">取消置顶 %1$s</string>
+    <string name="ecb_credit">欧洲央行 · 每日参考汇率</string>
+    <string-array name="category_names">
+        <item>货币</item>
+        <item>面积</item>
+        <item>长度</item>
+        <item>重量</item>
+        <item>温度</item>
+        <item>体积</item>
+        <item>速度</item>
+        <item>时间</item>
+        <item>油耗</item>
+        <item>数据</item>
+        <item>压力</item>
+        <item>能量</item>
+        <item>功率</item>
+        <item>角度</item>
+        <item>频率</item>
+        <item>烹饪</item>
+    </string-array>
+</resources>

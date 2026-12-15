@@ -13,6 +13,10 @@
             android:textSize="13sp" android:maxLines="1" android:ellipsize="middle"
             android:layout_marginStart="8dp" android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
+    <TextView android:id="@+id/market_button" android:layout_width="wrap_content"
+        android:layout_height="match_parent" android:gravity="center" android:maxLines="1"
+        android:textSize="13sp" android:fontFamily="sans-serif-medium"
+        android:focusable="true" android:clickable="true" android:text="@string/market_short" />
     <ImageButton style="@style/ToolbarAction" android:id="@+id/copy_result" android:src="@drawable/ic_copy"
         android:padding="14dp" app:tint="?attr/colorPrimary" android:contentDescription="@string/copy" />
 </LinearLayout>

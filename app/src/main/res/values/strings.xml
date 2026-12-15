@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Equate</string>
+    <string name="app_name" translatable="false">Equate</string>
     <string name="welcome">Welcome to Equate</string>
     <string name="intro">Tap a unit to convert to it. Hold a unit to set it as the source.</string>
     <string name="welcome_note">Tap Smart to convert a phrase like “5 ft 8 in to cm”. Rates also work offline.</string>
@@ -42,10 +42,8 @@
     <string name="cpi_note">Convert the selected year’s dollars to 2025 purchasing power using US CPI-U, then apply the dated ECB rate.</string>
     <string name="annual_note">Use the year’s average rate per US dollar from the World Bank. Coverage varies by currency.</string>
     <string name="rates">Exchange rates</string>
-    <string name="source_caption">Source: ECB statistics. Reference rates only.</string>
     <string name="data_information">Data and licenses</string>
     <string name="libraries">Open source</string>
-    <string name="refresh">Refresh rates</string>
     <string name="refreshing">Updating rates…</string>
     <string name="offline">Offline · saved rates</string>
     <string name="saved_rates">Update failed · saved rates</string>
@@ -86,7 +84,6 @@
     <string name="pair_names">%1$s → %2$s</string>
     <string name="record_heading">%1$s · %2$s</string>
     <string name="record_entry">%1$s %2$s</string>
-    <string name="historical_hint">Tap USD/[year] to change the year or rate method.</string>
     <string name="digit_0" translatable="false">0</string>
     <string name="digit_1" translatable="false">1</string>
     <string name="digit_2" translatable="false">2</string>

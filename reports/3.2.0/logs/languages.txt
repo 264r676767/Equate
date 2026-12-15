@@ -1,0 +1,11 @@
+Android API 35 languages
+PASS 简体中文 localized settings, market, four legacy tabs and five shortcuts
+PASS 繁體中文 localized settings, market, four legacy tabs and five shortcuts
+PASS 日本語 localized settings, market, four legacy tabs and five shortcuts
+PASS 한국어 localized settings, market, four legacy tabs and five shortcuts
+PASS Español localized settings, market, four legacy tabs and five shortcuts
+PASS Français localized settings, market, four legacy tabs and five shortcuts
+PASS Deutsch localized settings, market, four legacy tabs and five shortcuts
+PASS Português localized settings, market, four legacy tabs and five shortcuts
+PASS English localized settings, market, four legacy tabs and five shortcuts
+PASS nine languages, persistence after restart, localized MORE… and return to system

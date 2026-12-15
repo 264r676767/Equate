@@ -7,26 +7,32 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.ScrollView
-import androidx.appcompat.app.AlertDialog
+import android.widget.TextView
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.activityViewModels
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.llamacorp.equate.R
-import com.llamacorp.equate.core.Basis
 import com.llamacorp.equate.core.Category
 import com.llamacorp.equate.core.DecimalMath
-import com.llamacorp.equate.data.Sync
 import com.llamacorp.equate.databinding.DialogSettingsBinding
 import com.llamacorp.equate.databinding.ItemHistoryBinding
-import kotlinx.coroutines.launch
 
-private fun DialogFragment.alert() = MaterialAlertDialogBuilder(requireContext(), R.style.EquateDialog)
+internal fun DialogFragment.alert() = MaterialAlertDialogBuilder(requireContext(), R.style.EquateDialog).apply {
+    val config = resources.configuration
+    if (config.screenWidthDp < 365) {
+        val inset = requireContext().dp(10)
+        setBackgroundInsetStart(inset).setBackgroundInsetEnd(inset)
+    }
+    if (config.screenHeightDp < 600) {
+        val inset = requireContext().dp(8)
+        setBackgroundInsetTop(inset).setBackgroundInsetBottom(inset)
+    }
+}
 
 class WelcomeDialog : DialogFragment() {
     private val vm by activityViewModels<ConverterViewModel>()
@@ -34,6 +40,15 @@ class WelcomeDialog : DialogFragment() {
         isCancelable = false
         val scroll = ScrollView(requireContext())
         layoutInflater.inflate(R.layout.dialog_welcome, scroll, true)
+        if (resources.configuration.screenHeightDp < 650) {
+            val logo = scroll.findViewById<View>(R.id.welcome_logo)
+            val title = scroll.findViewById<TextView>(R.id.welcome_title)
+            logo.updateLayoutParams { width = logo.dp(26); height = width }
+            title.textSize = 20f
+            title.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = title.dp(6) }
+            scroll.getChildAt(0).updatePadding(top = scroll.dp(14), bottom = scroll.dp(2))
+        }
+        bindLanguage(scroll, vm)
         return alert().setView(scroll).setPositiveButton(R.string.ok) { _, _ ->
             vm.store.welcomed = true
         }.create()
@@ -43,7 +58,7 @@ class WelcomeDialog : DialogFragment() {
 class CategoryDialog : DialogFragment() {
     private val vm by activityViewModels<ConverterViewModel>()
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog = alert().setTitle(R.string.categories)
-        .setItems(Category.entries.map { it.title }.toTypedArray()) { _, index ->
+        .setItems(Category.entries.map { requireContext().categoryLabel(it) }.toTypedArray()) { _, index ->
             vm.category(Category.entries[index])
         }.setNegativeButton(R.string.close, null).create()
 }
@@ -64,8 +79,8 @@ class HistoryDialog : DialogFragment() {
                     else ItemHistoryBinding.inflate(layoutInflater, parent, false)
                 val entry = getItem(position)
                 val draft = entry.draft
-                row.timeLabel.text = if (entry.quoteDate.isBlank()) draft.category.title
-                    else getString(R.string.record_heading, draft.category.title, entry.quoteDate)
+                row.timeLabel.text = if (entry.quoteDate.isBlank()) requireContext().categoryLabel(draft.category)
+                    else getString(R.string.record_heading, requireContext().categoryLabel(draft.category), entry.quoteDate)
                 row.recordInput.text = getString(R.string.record_entry, draft.input, draft.selection.fromLabel())
                 row.recordResult.text = getString(R.string.record_entry, DecimalMath.display(entry.result),
                     draft.selection.toLabel())
@@ -90,6 +105,7 @@ class SettingsDialog : DialogFragment() {
     private val vm by activityViewModels<ConverterViewModel>()
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val b = DialogSettingsBinding.inflate(layoutInflater)
+        bindLanguage(b.root, vm)
         val store = vm.store
         b.dynamic.isVisible = DynamicColors.isDynamicColorAvailable()
         b.dynamic.isChecked = store.dynamic
@@ -147,49 +163,5 @@ class LibrariesDialog : DialogFragment() {
         }
         return alert().setTitle(R.string.libraries).setMessage(terms)
             .setPositiveButton(R.string.close, null).create()
-    }
-}
-
-class RatesDialog : DialogFragment() {
-    private val vm by activityViewModels<ConverterViewModel>()
-
-    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val dialog = alert().setTitle(R.string.rates).setMessage(R.string.loading)
-            .setNegativeButton(R.string.close, null).setPositiveButton(R.string.refresh, null).create()
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                vm.state.collect { screen ->
-                    val book = screen.rates.book
-                    val pair = screen.draft.selection
-                    val quoteDate = book?.latest?.date?.format(requireContext().rateDateFormat())
-                    val info = buildList {
-                        if (quoteDate != null) add(getString(R.string.date_summary, quoteDate))
-                        add(getString(when (screen.rates.sync) {
-                            Sync.LOADING -> R.string.loading
-                            Sync.OFFLINE -> R.string.offline
-                            Sync.UPDATING -> R.string.refreshing
-                            Sync.FAILED -> R.string.saved_rates
-                            Sync.READY -> R.string.ready
-                        }))
-                        add("")
-                        add(getString(when (pair.basis) {
-                            Basis.CURRENT -> R.string.historical_hint
-                            Basis.PURCHASING_POWER -> R.string.cpi_note
-                            Basis.ANNUAL_RATE -> R.string.annual_note
-                        }))
-                        add("")
-                        add(getString(R.string.source_caption))
-                    }
-                    dialog.setMessage(info.joinToString("\n"))
-                    dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = screen.rates.sync != Sync.UPDATING
-                }
-            }
-        }
-        return dialog
-    }
-
-    override fun onStart() {
-        super.onStart()
-        (dialog as AlertDialog).getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { vm.refresh() }
     }
 }

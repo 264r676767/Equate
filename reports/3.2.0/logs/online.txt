@@ -1,0 +1,10 @@
+Android API 35 online
+PASS IP consent, valid network region, no IP in the UI
+PASS manual language restored after process restart
+PASS clickable attribution, independent quote timestamp and declared delay
+PASS daily ECB manual refresh 2026-12-14T16:08:26 → 2026-12-14T16:09:11
+PASS intraday manual refresh 2026-12-14T16:08:25 → 2026-12-14T16:09:18
+PASS foreground automatic update 2026-12-14T16:09:18 → 2026-12-14T16:14:19
+Android API 35 cached
+PASS identical market conversion, quote date and check time on offline cold launch
+PASS offline ECB cache with its own successful-check timestamp

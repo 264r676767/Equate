@@ -1,0 +1,59 @@
+<resources>
+    <string name="language">언어</string>
+    <string name="language_title">언어 / Language</string>
+    <string name="language_system">시스템 언어 사용</string>
+    <string name="language_ip">IP로 자동 선택</string>
+    <string name="language_ip_hint">네트워크의 국가나 지역에 맞는 언어를 사용합니다. 아래에서 직접 선택해도 됩니다.</string>
+    <string name="language_progress">지역 확인 중…</string>
+    <string name="language_unavailable">지역을 확인할 수 없어 이전 언어나 시스템 언어를 사용합니다.</string>
+    <string name="language_region">네트워크 지역 · %1$s (%2$s)</string>
+    <string name="language_consent">Country.is가 공인 IP를 통해 국가나 지역을 확인합니다. 매일 앱을 열 때나 네트워크를 바꿀 때 확인하며, 앱에는 지역과 확인 시각만 저장합니다. IP를 저장하거나 GPS를 사용하지 않습니다. VPN에 따라 결과가 달라질 수 있습니다. 다른 모드로 바꾸면 중단됩니다.</string>
+    <string name="language_check">지역 다시 확인</string>
+    <string name="language_enable">사용</string>
+    <string name="checked_at">마지막 확인 성공 · %1$s</string>
+    <string name="smart_local">현지 통화</string>
+    <string name="market_short">환율</string>
+    <string name="intraday">장중 환율</string>
+    <string name="daily">일일 · ECB</string>
+    <string name="market_refresh">새로고침</string>
+    <string name="market_base">기준 통화</string>
+    <string name="market_target">대상 통화</string>
+    <string name="market_amount">금액</string>
+    <string name="market_offline">오프라인 · 장중 시세 없음</string>
+    <string name="market_failed">환율을 불러오지 못했습니다</string>
+    <string name="market_stale">이전 시세</string>
+    <string name="market_reference">참고 환율</string>
+    <string name="market_closed">장 마감</string>
+    <string name="market_indicative">장중 참고 시세</string>
+    <string name="market_bundled">기본 제공 참고 환율</string>
+    <string name="market_connect">인터넷 연결 시 최신 시세를 가져옵니다.</string>
+    <string name="market_alternative">오프라인에서는 ECB 일일 환율을 쓸 수 있습니다.</string>
+    <string name="market_date">시세 시각 %1$s</string>
+    <string name="market_delay">약 %1$d분 지연</string>
+    <string name="market_info">이 화면에서 5분마다 확인합니다. 참고용이며 별표는 이전 시세입니다.</string>
+    <string name="daily_info">기본 계산기는 ECB가 영업일에 발표하는 참고 환율을 사용합니다. 온라인이면 매일 확인합니다.</string>
+    <string name="market_present">여기서는 현재 통화로 계산합니다. 기본 화면의 과거 연도는 유지됩니다.</string>
+    <string name="market_list">1 %1$s 기준 · 별표로 고정</string>
+    <string name="market_recent">방금 확인했습니다</string>
+    <string name="pin_currency">%1$s 고정</string>
+    <string name="unpin_currency">%1$s 고정 해제</string>
+    <string name="ecb_credit">유럽 중앙은행 · 참고 환율</string>
+    <string-array name="category_names">
+        <item>통화</item>
+        <item>면적</item>
+        <item>길이</item>
+        <item>무게</item>
+        <item>온도</item>
+        <item>부피</item>
+        <item>속도</item>
+        <item>시간</item>
+        <item>연비</item>
+        <item>데이터</item>
+        <item>압력</item>
+        <item>에너지</item>
+        <item>전력</item>
+        <item>각도</item>
+        <item>주파수</item>
+        <item>요리</item>
+    </string-array>
+</resources>

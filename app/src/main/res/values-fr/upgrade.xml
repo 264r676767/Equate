@@ -1,0 +1,59 @@
+<resources>
+    <string name="language">Langue</string>
+    <string name="language_title">Langue / Language</string>
+    <string name="language_system">Langue du système</string>
+    <string name="language_ip">Automatique par IP</string>
+    <string name="language_ip_hint">Adaptez la langue au pays ou à la région du réseau, ou choisissez-la ci-dessous.</string>
+    <string name="language_progress">Recherche de la région…</string>
+    <string name="language_unavailable">Région introuvable. La dernière langue ou celle du système sera utilisée.</string>
+    <string name="language_region">Région du réseau · %1$s (%2$s)</string>
+    <string name="language_consent">Country.is verra votre IP publique pour identifier le pays ou la région. Equate vérifie à l’ouverture chaque jour et lors d’un changement de réseau. Seules la région et l’heure sont enregistrées, sans IP ni GPS. Un VPN peut modifier le résultat. Choisissez un autre mode pour arrêter.</string>
+    <string name="language_check">Vérifier à nouveau</string>
+    <string name="language_enable">Activer</string>
+    <string name="checked_at">Dernière vérification réussie · %1$s</string>
+    <string name="smart_local">Devise locale</string>
+    <string name="market_short">Cours</string>
+    <string name="intraday">En séance</string>
+    <string name="daily">Jour · BCE</string>
+    <string name="market_refresh">Actualiser</string>
+    <string name="market_base">Devise de base</string>
+    <string name="market_target">Devise cible</string>
+    <string name="market_amount">Montant</string>
+    <string name="market_offline">Hors ligne · aucun cours intrajournalier</string>
+    <string name="market_failed">Cours indisponibles</string>
+    <string name="market_stale">Ancien cours</string>
+    <string name="market_reference">Cours de référence</string>
+    <string name="market_closed">Marché fermé</string>
+    <string name="market_indicative">Cours indicatifs du marché</string>
+    <string name="market_bundled">Cours de référence intégrés</string>
+    <string name="market_connect">Connectez-vous pour obtenir les derniers cours.</string>
+    <string name="market_alternative">Les taux quotidiens de la BCE sont disponibles hors ligne.</string>
+    <string name="market_date">Cours du %1$s</string>
+    <string name="market_delay">Décalage de %1$d min</string>
+    <string name="market_info">Vérification toutes les 5 min sur cet écran. Taux indicatifs. Un astérisque signale un cours ancien.</string>
+    <string name="daily_info">Le calculateur utilise les taux de la BCE, publiés les jours ouvrés. Vérification quotidienne en ligne.</string>
+    <string name="market_present">Cette vue utilise les devises actuelles. Le calculateur garde votre année.</string>
+    <string name="market_list">Pour 1 %1$s · Étoile pour épingler</string>
+    <string name="market_recent">Vérification à l’instant</string>
+    <string name="pin_currency">Épingler %1$s</string>
+    <string name="unpin_currency">Détacher %1$s</string>
+    <string name="ecb_credit">Banque centrale européenne · Référence</string>
+    <string-array name="category_names">
+        <item>Devises</item>
+        <item>Aire</item>
+        <item>Longueur</item>
+        <item>Poids</item>
+        <item>Température</item>
+        <item>Volume</item>
+        <item>Vitesse</item>
+        <item>Durée</item>
+        <item>Consommation</item>
+        <item>Données</item>
+        <item>Pression</item>
+        <item>Énergie</item>
+        <item>Puissance</item>
+        <item>Angle</item>
+        <item>Fréquence</item>
+        <item>Cuisine</item>
+    </string-array>
+</resources>

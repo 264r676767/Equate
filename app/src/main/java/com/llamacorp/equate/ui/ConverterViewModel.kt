@@ -41,6 +41,9 @@ class ConverterViewModel(application: Application, private val saved: SavedState
     AndroidViewModel(application) {
     private val app = application as EquateApp
     val store = app.store
+    val language = app.language
+    val market = app.market
+    val connection = app.connection
     private val initial = Category.entries.find { it.name == saved.get<String>("category") } ?: Category.CURRENCY
     private val mutable = MutableStateFlow(Screen(restore(initial), app.rates.state.value, store.history()))
     val state = mutable.asStateFlow()
@@ -126,6 +129,11 @@ class ConverterViewModel(application: Application, private val saved: SavedState
     fun swap() {
         remember(current.draft)
         render(current.draft.swap(current.rates.book))
+    }
+
+    fun checkRates() {
+        if (current.rates.sync == Sync.LOADING || current.rates.sync == Sync.UPDATING) return
+        viewModelScope.launch { app.rates.refresh(force = false) }
     }
 
     fun refresh() {

@@ -1,6 +1,12 @@
 # Equate 第三方许可与数据归属
 
-核对日期为 2026-12-14，适用于 3.0.0 和 3.1.0。3.1.0 的本地语法、词典扩展、推荐逻辑与图标为项目内独立实现，未增加运行时依赖或云端模型。应用内可从 Settings → Data and licenses → Open source 离线阅读[数据归属](app/src/main/assets/notices.txt)、[Apache License 2.0 英文全文](app/src/main/assets/licenses/Apache-2.0.txt)及[发布运行时组件版本](app/src/main/assets/licenses/runtime-components.txt)。各来源保留其自身权利。文档不为本项目新写的代码授予额外的开源许可。
+核对日期为 2026-12-14，适用于 3.0.0、3.1.0 和 3.2.0。3.1.0 的本地语法、词典扩展、推荐逻辑与图标为项目内独立实现，未增加运行时依赖或云端模型。应用内可从 Settings → Data and licenses → Open source 离线阅读[数据归属](app/src/main/assets/notices.txt)、[Apache License 2.0 英文全文](app/src/main/assets/licenses/Apache-2.0.txt)及[发布运行时组件版本](app/src/main/assets/licenses/runtime-components.txt)。各来源保留其自身权利。文档不为本项目新写的代码授予额外的开源许可。
+
+## 3.2.0 新增网络服务
+
+- [Rates by Exchangerate.dev](https://exchangerate.dev) 提供应用内的盘中指示性外汇行情。[免费档限制](https://exchangerate.dev/free-plan-limits)和[使用条款第 2 节](https://exchangerate.dev/terms)要求展示来源链接。盘中页面固定显示以上可点击的英文署名。应用按服务响应展示报价时间和延迟，按 USD 单一快照换算。仅缓存于设备私有目录。应用和交付报告均不分发该服务的批量报价或数据集，测试用例采用合成值。主换算器、历史与每日页使用独立的欧洲央行等参考数据。
+- [Country.is](https://country.is/) 在用户启用按 IP 匹配后，通过公开的 [HTTPS 接口](https://api.country.is/) 推断国家或地区。服务会看到网络出口 IP。应用跳过响应的 IP 字段，只保存地区代码、检查时间与语言选项。切换为手动语言或跟随系统会删除匹配的地区。未打包第三方地址库，未申请 GPS 定位权限。
+- 新增的语言映射、行情页、汇率换算及针对本项目编写的单位词表沿用现有 Android 与 Kotlin 依赖。开发时使用系统自带的简繁转换辅助校对繁体资源，运行时不包含额外语言库。币别地区映射及本地化名称也使用 Android 的 Locale 和 Currency。
 
 ## 数据集
 

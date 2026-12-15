@@ -13,6 +13,8 @@ import com.llamacorp.equate.EquateApp
 import com.llamacorp.equate.core.RateBook
 import com.llamacorp.equate.core.Snapshot
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,15 +25,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.net.URL
 import java.time.LocalDate
 import java.time.ZoneOffset
 import java.util.concurrent.TimeUnit
-import javax.net.ssl.HttpsURLConnection
 
 enum class Sync { LOADING, READY, UPDATING, OFFLINE, FAILED }
 
-data class RatesState(val book: RateBook? = null, val sync: Sync = Sync.LOADING)
+data class RatesState(val book: RateBook? = null, val sync: Sync = Sync.LOADING, val checkedAt: Long = 0L)
 
 interface RateFeed {
     fun online(): Boolean
@@ -52,7 +52,7 @@ class RatesRepository(
     val state = mutable.asStateFlow()
 
     /** A usable HTTPS route can return before JobScheduler validates the default network. */
-    suspend fun observeConnectivity() {
+    suspend fun observeConnectivity(onRoute: (Network?) -> Unit = {}) {
         val cm = context.getSystemService(ConnectivityManager::class.java) ?: return
         callbackFlow<Pair<Network, Boolean>?> {
             val callback = object : ConnectivityManager.NetworkCallback() {
@@ -74,6 +74,7 @@ class RatesRepository(
             }
             awaitClose { cm.unregisterNetworkCallback(callback) }
         }.distinctUntilChanged().collect { route ->
+            onRoute(route?.first)
             if (route == null) mutex.withLock {
                 if (!runCatching { feed.online() }.getOrDefault(false)) {
                     mutable.value = mutable.value.copy(sync = Sync.OFFLINE)
@@ -89,7 +90,7 @@ class RatesRepository(
             context.assets.open(name).bufferedReader().use { it.readText() }
         }
         val saved = runCatching {
-            cache.openRead().use { Snapshot.parse(it.readLimited()) }
+            cache.openRead().use { Snapshot.parse(it.readBounded(Snapshot.MAX_BYTES)) }
         }.getOrNull()
         return if (saved != null && bundle.latest.accepts(saved, LocalDate.now(ZoneOffset.UTC))) {
             verifiedCache = true
@@ -103,16 +104,18 @@ class RatesRepository(
                 mutable.value = RatesState(sync = Sync.FAILED)
                 return@withLock Sync.FAILED
             }
-            mutable.value = RatesState(book, Sync.READY)
+            val checked = if (verifiedCache) runCatching { metadata.getLong("checkedAt", 0L) }.getOrDefault(0L) else 0L
+            val saved = RatesState(book, Sync.READY, checked)
             if (!runCatching { feed.online() }.getOrDefault(false)) {
-                mutable.value = RatesState(book, Sync.OFFLINE)
+                mutable.value = saved.copy(sync = Sync.OFFLINE)
                 return@withLock Sync.OFFLINE
             }
-            val age = System.currentTimeMillis() - runCatching { metadata.getLong("checkedAt", 0L) }.getOrDefault(0L)
+            val age = System.currentTimeMillis() - checked
             if (!force && verifiedCache && cache.baseFile.exists() && age in 0 until TimeUnit.HOURS.toMillis(6)) {
+                mutable.value = saved
                 return@withLock Sync.READY
             }
-            mutable.value = RatesState(book, Sync.UPDATING)
+            mutable.value = saved.copy(sync = Sync.UPDATING)
             try {
                 val xml = feed.download()
                 val candidate = Snapshot.parse(xml)
@@ -126,14 +129,15 @@ class RatesRepository(
                     cache.failWrite(stream)
                     throw failure
                 }
-                metadata.edit { putLong("checkedAt", System.currentTimeMillis()) }
-                mutable.value = RatesState(book.copy(latest = candidate), Sync.READY)
+                val now = System.currentTimeMillis()
+                metadata.edit { putLong("checkedAt", now) }
+                mutable.value = RatesState(book.copy(latest = candidate), Sync.READY, now)
                 Sync.READY
             } catch (cancelled: CancellationException) {
-                mutable.value = RatesState(book, Sync.READY)
+                mutable.value = saved
                 throw cancelled
             } catch (_: Exception) {
-                mutable.value = RatesState(book, Sync.FAILED)
+                mutable.value = saved.copy(sync = Sync.FAILED)
                 Sync.FAILED
             }
         }
@@ -142,50 +146,22 @@ class RatesRepository(
 }
 
 private class EcbFeed(private val context: Context) : RateFeed {
-    override fun online(): Boolean {
-        val cm = context.getSystemService(ConnectivityManager::class.java)
-        val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-    }
-
-    override fun download(): String {
-        val connection = URL(FEED).openConnection() as HttpsURLConnection
-        return try {
-            connection.connectTimeout = 5000
-            connection.readTimeout = 7000
-            connection.instanceFollowRedirects = false
-            connection.useCaches = false
-            connection.setRequestProperty("Accept", "application/xml, text/xml")
-            check(connection.responseCode == 200)
-            connection.inputStream.use { it.readLimited() }
-        } finally {
-            connection.disconnect()
-        }
-    }
-
-    companion object {
-        const val FEED = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
-    }
-}
-
-private fun java.io.InputStream.readLimited(): String {
-    val buffer = ByteArray(Snapshot.MAX_BYTES + 1)
-    var total = 0
-    while (total < buffer.size) {
-        val size = read(buffer, total, buffer.size - total)
-        if (size < 0) break
-        total += size
-    }
-    require(total in 1..Snapshot.MAX_BYTES)
-    return buffer.decodeToString(0, total, throwOnInvalidSequence = true)
+    override fun online() = context.hasInternet()
+    override fun download() = downloadPublicData(
+        "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", "application/xml, text/xml", Snapshot.MAX_BYTES
+    )
 }
 
 class RatesWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
-    override suspend fun doWork(): Result {
-        val repo = (applicationContext as EquateApp).rates
-        return when (repo.refresh(force = false)) {
-            Sync.READY -> Result.success()
-            else -> if (runAttemptCount < 3) Result.retry() else Result.failure()
+    override suspend fun doWork(): Result = coroutineScope {
+        val app = applicationContext as EquateApp
+        val market = async { app.market.refresh(background = true) }
+        val daily = app.rates.refresh(force = false)
+        val indicative = market.await()
+        when {
+            daily == Sync.READY && indicative == Sync.READY -> Result.success()
+            runAttemptCount < 3 -> Result.retry()
+            else -> Result.failure()
         }
     }
 }
