@@ -1,0 +1,28 @@
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/name" android:layout_width="132dp"
+            android:layout_height="match_parent" android:gravity="center_vertical"
+            app:drawableStartCompat="@drawable/ic_equate" android:drawablePadding="8dp"
+            android:text="@string/app_name" android:textSize="26sp" android:textStyle="bold"
+            android:letterSpacing="-0.045" android:includeFontPadding="false"
+            android:textColor="?attr/colorOnSurface" />
+    <LinearLayout android:id="@+id/category_bar"
+        android:layout_width="310dp" android:layout_height="48dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <HorizontalScrollView android:id="@+id/category_scroll"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:scrollbars="none" android:overScrollMode="never">
+            <LinearLayout android:id="@+id/categories"
+                android:layout_width="wrap_content" android:layout_height="match_parent"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+        <ImageButton style="@style/ToolbarAction" android:id="@+id/all_categories"
+            android:src="@drawable/ic_chevron" android:contentDescription="@string/categories" />
+    </LinearLayout>
+    <ImageButton style="@style/ToolbarAction" android:id="@+id/history"
+            android:src="@drawable/ic_history" android:contentDescription="@string/history" />
+        <ImageButton style="@style/ToolbarAction" android:id="@+id/settings"
+            android:src="@drawable/ic_settings" android:contentDescription="@string/settings" />
+</LinearLayout>

@@ -1,0 +1,80 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="210dp"
+    android:id="@+id/card_frame" android:background="@drawable/launcher_fill">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitXY" android:src="@drawable/readout_paths" android:importantForAccessibility="no" />
+    <LinearLayout android:id="@+id/display" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:paddingHorizontal="22dp" android:paddingVertical="12dp" android:orientation="vertical">
+        <LinearLayout android:id="@+id/input_row" android:layout_width="match_parent" android:layout_height="82dp"
+            android:baselineAligned="false" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:id="@+id/from_action"
+                android:layout_width="120dp" android:layout_height="match_parent" android:gravity="center_vertical"
+                android:orientation="vertical" android:background="?attr/selectableItemBackground"
+                android:tooltipText="@string/from_description">
+                <TextView android:id="@+id/from_title" style="@style/Eyebrow"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:maxLines="1" android:ellipsize="end" android:text="@string/from_label" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp" android:orientation="horizontal" android:gravity="center_vertical">
+                    <android.widget.TextView android:id="@+id/source_unit" style="@style/UnitLabel"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical" android:maxWidth="96dp" android:textSize="23sp" />
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:layout_marginStart="2dp" android:src="@drawable/ic_chevron"
+                        app:tint="#D9FFFFFF" android:importantForAccessibility="no" />
+                </LinearLayout>
+            </LinearLayout>
+            <HorizontalScrollView android:id="@+id/input_scroll" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="match_parent" android:fillViewport="true"
+                android:scrollbars="none" android:overScrollMode="ifContentScrolls">
+                <android.widget.TextView android:id="@+id/input_value"
+                    android:layout_width="wrap_content" android:layout_height="match_parent"
+                    android:gravity="end|center_vertical" android:maxLines="1"
+                    android:includeFontPadding="false" android:textColor="#FBFFFFFF" android:textSize="38sp"
+                    android:letterSpacing="-0.03" android:fontFeatureSettings="tnum" />
+            </HorizontalScrollView>
+        </LinearLayout>
+        <Space android:id="@+id/divider_space" android:layout_width="match_parent" android:layout_height="22dp" />
+        <LinearLayout android:id="@+id/result_row" android:layout_width="match_parent" android:layout_height="82dp"
+            android:baselineAligned="false" android:orientation="horizontal" android:gravity="center_vertical">
+            <LinearLayout android:id="@+id/to_action"
+                android:layout_width="120dp" android:layout_height="match_parent" android:gravity="center_vertical"
+                android:orientation="vertical" android:background="?attr/selectableItemBackground"
+                android:tooltipText="@string/to_description">
+                <TextView android:id="@+id/to_title" style="@style/Eyebrow"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:maxLines="1" android:ellipsize="end" android:text="@string/to_label" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp" android:orientation="horizontal" android:gravity="center_vertical">
+                    <android.widget.TextView android:id="@+id/target_unit" style="@style/UnitLabel"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical" android:maxWidth="96dp" android:textSize="23sp" />
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                        android:layout_marginStart="2dp" android:src="@drawable/ic_chevron"
+                        app:tint="#D9FFFFFF" android:importantForAccessibility="no" />
+                </LinearLayout>
+            </LinearLayout>
+            <android.widget.TextView android:id="@+id/result_value" android:layout_height="match_parent"
+                android:layout_width="0dp" android:layout_weight="1" android:maxLines="1"
+                android:fontFamily="sans-serif-medium" android:gravity="end|center_vertical"
+                android:letterSpacing="-0.035" android:fontFeatureSettings="tnum"
+                android:textColor="#FFFFFF" android:includeFontPadding="false"
+                android:background="?attr/selectableItemBackground" android:tooltipText="@string/copy"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="10sp"
+                android:autoSizeMaxTextSize="44sp" android:autoSizeStepGranularity="1sp" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/rule" android:layout_width="match_parent" android:layout_height="48dp"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:layout_gravity="center_vertical" android:paddingHorizontal="16dp">
+        <ImageButton android:id="@+id/swap" style="@style/ToolbarAction"
+            android:padding="13dp" android:src="@drawable/ic_swap" app:tint="#FFFFFF"
+            android:contentDescription="@string/swap" />
+        <View android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp"
+            android:layout_marginStart="10dp" android:layout_marginEnd="6dp" android:background="#40FFFFFF" />
+        <TextView android:id="@+id/calculated" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="5dp" android:textSize="13sp" android:maxLines="1"
+            android:visibility="gone" android:textColor="#E5FFFFFF" />
+    </LinearLayout>
+</FrameLayout>

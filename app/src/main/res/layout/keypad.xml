@@ -1,0 +1,66 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="340dp" android:orientation="vertical">
+    <LinearLayout android:id="@+id/key_row_0"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:baselineAligned="false" android:orientation="horizontal">
+        <android.widget.Button android:id="@+id/clear_button" style="@style/PadButton"
+            android:text="@string/clear_key" />
+        <android.widget.Button android:id="@+id/paren_button" style="@style/PadButton"
+            android:text="@string/paren_key" />
+        <android.widget.Button android:id="@+id/percent_button" style="@style/PadButton"
+            android:text="@string/percent_key" />
+        <android.widget.Button android:id="@+id/divide_button" style="@style/PadButton"
+            android:text="@string/divide_key" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/key_row_1"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:baselineAligned="false" android:orientation="horizontal">
+        <android.widget.Button android:id="@+id/seven_button" style="@style/PadButton"
+            android:text="@string/digit_7" />
+        <android.widget.Button android:id="@+id/eight_button" style="@style/PadButton"
+            android:text="@string/digit_8" />
+        <android.widget.Button android:id="@+id/nine_button" style="@style/PadButton"
+            android:text="@string/digit_9" />
+        <android.widget.Button android:id="@+id/multiply_button" style="@style/PadButton"
+            android:text="@string/multiply_key" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/key_row_2"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:baselineAligned="false" android:orientation="horizontal">
+        <android.widget.Button android:id="@+id/four_button" style="@style/PadButton"
+            android:text="@string/digit_4" />
+        <android.widget.Button android:id="@+id/five_button" style="@style/PadButton"
+            android:text="@string/digit_5" />
+        <android.widget.Button android:id="@+id/six_button" style="@style/PadButton"
+            android:text="@string/digit_6" />
+        <android.widget.Button android:id="@+id/minus_button" style="@style/PadButton"
+            android:text="@string/minus_key" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/key_row_3"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:baselineAligned="false" android:orientation="horizontal">
+        <android.widget.Button android:id="@+id/one_button" style="@style/PadButton"
+            android:text="@string/digit_1" />
+        <android.widget.Button android:id="@+id/two_button" style="@style/PadButton"
+            android:text="@string/digit_2" />
+        <android.widget.Button android:id="@+id/three_button" style="@style/PadButton"
+            android:text="@string/digit_3" />
+        <android.widget.Button android:id="@+id/plus_button" style="@style/PadButton"
+            android:text="@string/plus_key" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/key_row_4"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:baselineAligned="false" android:orientation="horizontal">
+        <android.widget.Button android:id="@+id/dot_button" style="@style/PadButton"
+            android:text="@string/dot_key" />
+        <android.widget.Button android:id="@+id/zero_button" style="@style/PadButton"
+            android:text="@string/digit_0" />
+        <android.widget.ImageButton android:id="@+id/delete_button"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:src="@drawable/ic_delete" android:scaleType="center"
+            android:background="@null" android:padding="0dp"
+            android:contentDescription="@string/delete_key" />
+        <android.widget.Button android:id="@+id/equals_button" style="@style/PadButton"
+            android:text="@string/equals_key" />
+    </LinearLayout>
+</LinearLayout>

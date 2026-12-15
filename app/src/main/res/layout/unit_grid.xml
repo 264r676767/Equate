@@ -1,0 +1,22 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="114dp" android:orientation="vertical">
+    <LinearLayout android:id="@+id/unit_row_0"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:baselineAligned="false" android:orientation="horizontal">
+        <android.widget.Button android:id="@+id/convert_button1" style="@style/UnitButton" />
+        <android.widget.Button android:id="@+id/convert_button2" style="@style/UnitButton" />
+        <android.widget.Button android:id="@+id/convert_button3" style="@style/UnitButton" />
+        <android.widget.Button android:id="@+id/convert_button4" style="@style/UnitButton" />
+        <android.widget.Button android:id="@+id/convert_button5" style="@style/UnitButton" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/unit_row_1"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:baselineAligned="false" android:orientation="horizontal">
+        <android.widget.Button android:id="@+id/convert_button6" style="@style/UnitButton" />
+        <android.widget.Button android:id="@+id/convert_button7" style="@style/UnitButton" />
+        <android.widget.Button android:id="@+id/convert_button8" style="@style/UnitButton" />
+        <android.widget.Button android:id="@+id/convert_button9" style="@style/UnitButton" />
+        <android.widget.Button android:id="@+id/convert_button10" style="@style/UnitButton"
+            android:text="@string/more" />
+    </LinearLayout>
+</LinearLayout>

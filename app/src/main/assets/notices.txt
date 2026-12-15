@@ -1,0 +1,14 @@
+Equate 3.0.0
+
+Source: ECB statistics. The supplied ECB reference data is dated 11 December 2026. Equate calculates cross-rates for information only. See the in-app date for the active snapshot.
+https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html
+
+US CPI-U, all items, annual averages (1913–2025). Source: U.S. Bureau of Labor Statistics, public domain. 2025 uses 11 published observations.
+https://www.bls.gov/regions/mid-atlantic/data/ConsumerPriceIndexAnnualandSemiAnnual_Table.htm
+
+The World Bank: World Development Indicators, PA.NUS.FCRF, 1960–2025. Source: International Financial Statistics database, IMF. Currency subset selected and columns transposed by Equate. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://data.worldbank.org/indicator/PA.NUS.FCRF
+
+No endorsement by the data providers is implied.
+
+AndroidX and View Binding © The Android Open Source Project. Material Components for Android, Guava and Error Prone © Google. Kotlin, kotlinx.coroutines, kotlinx.serialization and annotations © JetBrains and contributors. JSpecify © The JSpecify Authors. These libraries are distributed under the Apache License 2.0.

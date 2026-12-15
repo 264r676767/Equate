@@ -1,0 +1,17 @@
+<resources>
+    <color name="canvas">#12121D</color>
+    <color name="surface">#202130</color>
+    <color name="ink">#F3F3FD</color>
+    <color name="muted">#B4B6CD</color>
+    <color name="primary">#C5BCFF</color>
+    <color name="on_primary">#261C73</color>
+    <color name="primary_soft">#38345B</color>
+    <color name="on_soft">#E4DFFF</color>
+    <color name="quiet">#2C2D40</color>
+    <color name="on_quiet">#CACDE7</color>
+    <color name="clear_fill">#572F3B</color>
+    <color name="clear_ink">#FFBEC6</color>
+    <color name="border">#36394E</color>
+    <color name="panel_start">#302377</color>
+    <color name="panel_end">#5143B8</color>
+</resources>

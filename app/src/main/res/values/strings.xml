@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">Equate</string>
+    <string name="welcome">Welcome to Equate</string>
+    <string name="intro">Tap a unit to convert to it. Hold a unit to set it as the source.</string>
+    <string name="welcome_note">Rates work offline. Tap the date for details.</string>
+    <string name="ok" translatable="false">OK</string>
+    <string name="from_label">FROM</string>
+    <string name="to_label">TO</string>
+    <string name="from_description">Choose source unit</string>
+    <string name="to_description">Choose target unit</string>
+    <string name="swap">Swap units</string>
+    <string name="copy">Copy result</string>
+    <string name="copied">Result copied</string>
+    <string name="history">History</string>
+    <string name="history_empty">Your conversions will appear here.</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_confirm">Clear all saved conversions?</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="done">Done</string>
+    <string name="settings">Settings</string>
+    <string name="categories">All categories</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="haptics">Key vibrations</string>
+    <string name="dynamic">Use wallpaper colors</string>
+    <string name="picker_title">Choose a unit</string>
+    <string name="picker_currency">Choose a currency</string>
+    <string name="picker_from">From</string>
+    <string name="picker_to">To</string>
+    <string name="picker_hint">Search names or symbols</string>
+    <string name="picker_empty">No matching units</string>
+    <string name="year_title">Historical USD</string>
+    <string name="year_hint">Search 1913–2025</string>
+    <string name="annual_hint">Search 1960–2025</string>
+    <string name="year_empty">No matching years</string>
+    <string name="basis_cpi">Buying power</string>
+    <string name="basis_annual">Annual rate</string>
+    <string name="basis_current">Use current rates</string>
+    <string name="cpi_note">Convert the selected year’s dollars to 2025 purchasing power using US CPI-U, then apply the dated ECB rate.</string>
+    <string name="annual_note">Use the year’s average rate per US dollar from the World Bank. Coverage varies by currency.</string>
+    <string name="rates">Exchange rates</string>
+    <string name="source_caption">Source: ECB statistics. Reference rates only.</string>
+    <string name="data_information">Data and licenses</string>
+    <string name="libraries">Open source</string>
+    <string name="refresh">Refresh rates</string>
+    <string name="refreshing">Updating rates…</string>
+    <string name="offline">Offline · saved rates</string>
+    <string name="saved_rates">Update failed · saved rates</string>
+    <string name="ready">Reference rates available</string>
+    <string name="loading">Loading rates…</string>
+    <string name="fx_summary">World Bank · annual average · %1$d</string>
+    <string name="date_summary">ECB · %1$s</string>
+    <string name="history_summary">%1$s %2$s = %3$s %4$s</string>
+    <string name="annual_entry">1 USD = %1$s %2$s</string>
+    <string name="cpi_entry">CPI-U %1$s</string>
+    <string name="no_quote">No rate</string>
+    <string name="help">Select a shortcut to change the target. Hold a shortcut to change the source. Tap MORE… to search in English or Chinese. Hold delete to clear.</string>
+    <string name="divide_zero">Cannot divide by zero</string>
+    <string name="below_zero">Below absolute zero</string>
+    <string name="negative_fuel">Use a positive fuel value</string>
+    <string name="invalid_input">Check expression</string>
+    <string name="too_long">Input limit reached</string>
+    <string name="range">Number out of range</string>
+    <string name="missing_rate">Rate unavailable</string>
+    <string name="unfinished">Finish expression</string>
+    <string name="clear_key" translatable="false">AC</string>
+    <string name="paren_key" translatable="false">( )</string>
+    <string name="percent_key" translatable="false">%</string>
+    <string name="divide_key" translatable="false">÷</string>
+    <string name="multiply_key" translatable="false">×</string>
+    <string name="minus_key" translatable="false">−</string>
+    <string name="plus_key" translatable="false">+</string>
+    <string name="equals_key" translatable="false">=</string>
+    <string name="dot_key" translatable="false">.</string>
+    <string name="delete_key">Delete last character</string>
+    <string name="more" translatable="false">MORE…</string>
+    <string name="target_format" translatable="false">➜ %1$s</string>
+    <string name="year_format" translatable="false">USD/[%1$s]</string>
+    <string name="rate_preview" translatable="false">1 %1$s = %2$s %3$s</string>
+    <string name="unset" translatable="false">—</string>
+    <string name="calculated">= %1$s</string>
+    <string name="cpi_rate_summary">CPI %1$d→%2$d · ECB %3$s</string>
+    <string name="pair_names">%1$s → %2$s</string>
+    <string name="record_heading">%1$s · %2$s</string>
+    <string name="record_entry">%1$s %2$s</string>
+    <string name="historical_hint">Tap USD/[year] to change the year or rate method.</string>
+    <string name="digit_0" translatable="false">0</string>
+    <string name="digit_1" translatable="false">1</string>
+    <string name="digit_2" translatable="false">2</string>
+    <string name="digit_3" translatable="false">3</string>
+    <string name="digit_4" translatable="false">4</string>
+    <string name="digit_5" translatable="false">5</string>
+    <string name="digit_6" translatable="false">6</string>
+    <string name="digit_7" translatable="false">7</string>
+    <string name="digit_8" translatable="false">8</string>
+    <string name="digit_9" translatable="false">9</string>
+</resources>
