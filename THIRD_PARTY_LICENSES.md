@@ -1,6 +1,6 @@
 # Equate 第三方许可与数据归属
 
-核对日期为 2026-12-14，适用于 3.0.0、3.1.0 和 3.2.0。3.1.0 的本地语法、词典扩展、推荐逻辑与图标为项目内独立实现，未增加运行时依赖或云端模型。应用内可从 Settings → Data and licenses → Open source 离线阅读[数据归属](app/src/main/assets/notices.txt)、[Apache License 2.0 英文全文](app/src/main/assets/licenses/Apache-2.0.txt)及[发布运行时组件版本](app/src/main/assets/licenses/runtime-components.txt)。各来源保留其自身权利。文档不为本项目新写的代码授予额外的开源许可。
+核对日期为 2026-12-14，适用于 3.0.0、3.1.0 和 3.2.0。3.1.0 的本地语法、词典扩展、推荐逻辑与图标为项目内独立实现，未增加运行时依赖或云端模型。应用内可从 Settings → Data and licenses → Open source 离线阅读[数据归属](app/src/main/assets/notices.txt)、[Apache License 2.0 英文全文](app/src/main/assets/licenses/Apache-2.0.txt)及[发布运行时组件版本](app/src/main/assets/licenses/runtime-components.txt)。各来源保留其自身权利。本项目原创代码及原创文档采用 [MIT 许可证](LICENSE)。第三方组件、数据和服务保留各自的许可及使用条件。
 
 ## 3.2.0 新增网络服务
 

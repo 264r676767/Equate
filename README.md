@@ -40,3 +40,7 @@ Android 单位、汇率与表达式换算器。实验二交付版本为 **3.2.0*
 - [JVM 测试](core/src/test/kotlin/com/llamacorp/equate/core)、[设备测试](app/src/androidTest/java/com/llamacorp/equate) 和 [核验脚本](tools) 覆盖计算、输入边界、恢复与联网行为。
 
 `v3.0.0` 和 `v3.1.0` 由已保存的交付压缩包提取，`v3.2.0` 来自完成验收的工程。三个标签用于比较归档源码，提交日期是归档日期。安装包、构建缓存、私钥及原始会话未入库。
+
+## 开源许可
+
+项目原创代码与原创文档采用 [MIT 许可证](LICENSE)。第三方组件、汇率和通胀数据及网络服务遵循[各自的许可与使用条件](THIRD_PARTY_LICENSES.md)。
